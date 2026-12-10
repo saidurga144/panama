@@ -127,7 +127,7 @@ Through PanamaMatrix, the project aims to demonstrate practical understanding of
 **Category:** Quantitative Finance / High-Performance Computing  
 **Primary Language:** Java  
 **Target JDK:** Java 25  
-**Core Focus:** Off-Heap Quantitative Pricing Engine
+**Core Focus:** Off-Heap Quantitative Pricing Engine.
 
 ---
 
