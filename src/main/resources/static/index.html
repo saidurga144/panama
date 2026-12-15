@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PanamaMatrix – Black-Scholes Pricer</title>
+  <style>
+    /* ── Reset & base ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --border:    #30363d;
+      --accent:    #58a6ff;
+      --accent2:   #3fb950;
+      --danger:    #f85149;
+      --warn:      #d29922;
+      --text:      #e6edf3;
+      --muted:     #8b949e;
+      --radius:    10px;
+      --transition: 0.2s ease;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ── Header ─────────────────────────────────────────────────── */
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    header h1 span { color: var(--accent); }
+    header p {
+      color: var(--muted);
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    /* ── Health badge ───────────────────────────────────────────── */
+    #health-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem;
+      margin-bottom: 2rem;
+      cursor: pointer;
+      transition: border-color var(--transition);
+    }
+    #health-bar:hover { border-color: var(--accent); }
+    #health-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: background var(--transition);
+    }
+    #health-dot.up    { background: var(--accent2); }
+    #health-dot.down  { background: var(--danger); }
+    #health-label { color: var(--muted); }
+    #health-ts    { color: var(--muted); margin-left: auto; display: none; }
+
+    /* ── Main card ──────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      width: 100%;
+      max-width: 820px;
+    }
+
+    /* ── Form grid ──────────────────────────────────────────────── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .field input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.95rem;
+      padding: 0.55rem 0.75rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .field input:focus { border-color: var(--accent); }
+    .field input.invalid { border-color: var(--danger); }
+
+    .field .hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ── Button row ─────────────────────────────────────────────── */
+    .btn-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.8rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.6rem 1.4rem;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    #btn-price {
+      background: var(--accent);
+      color: #0d1117;
+    }
+    #btn-price:hover:not(:disabled) { opacity: 0.85; }
+
+    #btn-reset {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    #btn-reset:hover { border-color: var(--muted); color: var(--text); }
+
+    /* ── Error banner ───────────────────────────────────────────── */
+    #error-box {
+      display: none;
+      background: rgba(248,81,73,0.1);
+      border: 1px solid var(--danger);
+      border-radius: 6px;
+      color: var(--danger);
+      padding: 0.7rem 1rem;
+      font-size: 0.88rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Results ────────────────────────────────────────────────── */
+    #results { display: none; }
+
+    .section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    /* Prices row */
+    .price-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .price-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      text-align: center;
+    }
+    .price-card .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    .price-card .value {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-top: 0.3rem;
+      font-variant-numeric: tabular-nums;
+    }
+    #call-price .value { color: var(--accent2); }
+    #put-price  .value { color: var(--accent); }
+
+    /* Greeks table */
+    .greeks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.75rem;
+    }
+    .greek-cell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+    .greek-cell .g-name {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .greek-cell .g-val {
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Spinner ────────────────────────────────────────────────── */
+    .spinner {
+      display: none;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(88,166,255,0.3);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Footer ─────────────────────────────────────────────────── */
+    footer {
+      margin-top: 2.5rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Panama<span>Matrix</span></h1>
+    <p>European Option Pricing via Black–Scholes</p>
+  </header>
+
+  <!-- Health badge -->
+  <div id="health-bar" title="Click to refresh health status" onclick="checkHealth()">
+    <span id="health-dot"></span>
+    <span id="health-label">Checking API…</span>
+    <span id="health-ts"></span>
+  </div>
+
+  <!-- Main card -->
+  <div class="card">
+
+    <!-- Input form -->
+    <div class="form-grid">
+      <div class="field">
+        <label for="spot">Spot Price (S)</label>
+        <input id="spot" type="number" step="any" value="100" min="0.0001" />
+        <div class="hint">Current underlying price</div>
+      </div>
+      <div class="field">
+        <label for="strike">Strike Price (K)</label>
+        <input id="strike" type="number" step="any" value="100" min="0.0001" />
+        <div class="hint">Option exercise price</div>
+      </div>
+      <div class="field">
+        <label for="maturity">Time to Maturity (T)</label>
+        <input id="maturity" type="number" step="any" value="1.0" min="0.0001" />
+        <div class="hint">Years until expiry</div>
+      </div>
+      <div class="field">
+        <label for="rate">Risk-Free Rate (r)</label>
+        <input id="rate" type="number" step="any" value="0.05" />
+        <div class="hint">Annual rate, e.g. 0.05 = 5%</div>
+      </div>
+      <div class="field">
+        <label for="vol">Volatility (σ)</label>
+        <input id="vol" type="number" step="any" value="0.20" min="0.0001" />
+        <div class="hint">Annualised vol, e.g. 0.20 = 20%</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button id="btn-price" onclick="calcPrice()">
+        Calculate <span class="spinner" id="spin"></span>
+      </button>
+      <button id="btn-reset" onclick="resetForm()">Reset</button>
+    </div>
+
+    <!-- Error -->
+    <div id="error-box"></div>
+
+    <!-- Results -->
+    <div id="results">
+      <p class="section-title">Option Prices</p>
+      <div class="price-cards">
+        <div class="price-card" id="call-price">
+          <div class="label">Call Price</div>
+          <div class="value" id="v-call">—</div>
+        </div>
+        <div class="price-card" id="put-price">
+          <div class="label">Put Price</div>
+          <div class="value" id="v-put">—</div>
+        </div>
+      </div>
+
+      <p class="section-title">Greeks</p>
+      <div class="greeks-grid">
+        <div class="greek-cell">
+          <div class="g-name">Call Delta</div>
+          <div class="g-val" id="v-cd">—</div>
+        </div>
+        <div class="greek-cell">
+          <div class="g-name">Put Delta</div>
+          <div class="g-val" id="v-pd">—</div>
+        </div>
+        <div class="greek-cell">
+          <div class="g-name">Gamma</div>
+          <div class="g-val" id="v-gm">—</div>
+        </div>
+        <div class="greek-cell">
+          <div class="g-name">Vega</div>
+          <div class="g-val" id="v-vg">—</div>
+        </div>
+        <div class="greek-cell">
+          <div class="g-name">Call Theta</div>
+          <div class="g-val" id="v-ct">—</div>
+        </div>
+        <div class="greek-cell">
+          <div class="g-name">Put Theta</div>
+          <div class="g-val" id="v-pt">—</div>
+        </div>
+        <div class="greek-cell">
+          <div class="g-name">Call Rho</div>
+          <div class="g-val" id="v-cr">—</div>
+        </div>
+        <div class="greek-cell">
+          <div class="g-name">Put Rho</div>
+          <div class="g-val" id="v-pr">—</div>
+        </div>
+      </div>
+    </div><!-- /results -->
+
+  </div><!-- /card -->
+
+  <footer>
+    PanamaMatrix v0.1.0-SNAPSHOT &nbsp;·&nbsp;
+    <a href="/api/health" target="_blank">/api/health</a> &nbsp;·&nbsp;
+    <a href="https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model" target="_blank">Black–Scholes model</a>
+  </footer>
+
+  <script>
+    // ── Health check ──────────────────────────────────────────────
+    async function checkHealth() {
+      const dot   = document.getElementById('health-dot');
+      const label = document.getElementById('health-label');
+      const ts    = document.getElementById('health-ts');
+
+      dot.className = '';
+      label.textContent = 'Checking…';
+      ts.style.display = 'none';
+
+      try {
+        const res  = await fetch('/api/health');
+        const data = await res.json();
+        dot.className   = 'up';
+        label.textContent = data.status + ' – ' + data.service;
+        ts.textContent  = new Date(data.timestamp).toLocaleTimeString();
+        ts.style.display = 'inline';
+      } catch {
+        dot.className   = 'down';
+        label.textContent = 'API unreachable';
+      }
+    }
+
+    // ── Pricing ───────────────────────────────────────────────────
+    async function calcPrice() {
+      clearError();
+      if (!validateInputs()) return;
+
+      const btn  = document.getElementById('btn-price');
+      const spin = document.getElementById('spin');
+      btn.disabled       = true;
+      spin.style.display = 'inline-block';
+
+      const payload = {
+        spot:            parseFloat(document.getElementById('spot').value),
+        strike:          parseFloat(document.getElementById('strike').value),
+        yearsToMaturity: parseFloat(document.getElementById('maturity').value),
+        riskFreeRate:    parseFloat(document.getElementById('rate').value),
+        volatility:      parseFloat(document.getElementById('vol').value),
+      };
+
+      try {
+        const res  = await fetch('/api/price', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showError(data.error || 'Pricing failed (' + res.status + ')');
+          return;
+        }
+
+        renderResults(data);
+      } catch (err) {
+        showError('Could not reach the API. Is the server running?');
+      } finally {
+        btn.disabled       = false;
+        spin.style.display = 'none';
+      }
+    }
+
+    function renderResults(d) {
+      const fmt = n => n.toFixed(8);
+
+      document.getElementById('v-call').textContent = fmt(d.callPrice);
+      document.getElementById('v-put' ).textContent = fmt(d.putPrice);
+      document.getElementById('v-cd'  ).textContent = fmt(d.callDelta);
+      document.getElementById('v-pd'  ).textContent = fmt(d.putDelta);
+      document.getElementById('v-gm'  ).textContent = fmt(d.gamma);
+      document.getElementById('v-vg'  ).textContent = fmt(d.vega);
+      document.getElementById('v-ct'  ).textContent = fmt(d.callTheta);
+      document.getElementById('v-pt'  ).textContent = fmt(d.putTheta);
+      document.getElementById('v-cr'  ).textContent = fmt(d.callRho);
+      document.getElementById('v-pr'  ).textContent = fmt(d.putRho);
+
+      document.getElementById('results').style.display = 'block';
+    }
+
+    // ── Validation ────────────────────────────────────────────────
+    function validateInputs() {
+      const checks = [
+        { id: 'spot',    min: 0,     label: 'Spot price must be > 0' },
+        { id: 'strike',  min: 0,     label: 'Strike price must be > 0' },
+        { id: 'maturity',min: 0,     label: 'Time to maturity must be > 0' },
+        { id: 'vol',     min: 0,     label: 'Volatility must be > 0' },
+      ];
+
+      let valid = true;
+      checks.forEach(c => {
+        const el  = document.getElementById(c.id);
+        const val = parseFloat(el.value);
+        if (isNaN(val) || val <= c.min) {
+          el.classList.add('invalid');
+          valid = false;
+        } else {
+          el.classList.remove('invalid');
+        }
+      });
+
+      const rateEl = document.getElementById('rate');
+      const rate   = parseFloat(rateEl.value);
+      if (isNaN(rate)) {
+        rateEl.classList.add('invalid');
+        valid = false;
+      } else {
+        rateEl.classList.remove('invalid');
+      }
+
+      if (!valid) showError('Please fix the highlighted fields before calculating.');
+      return valid;
+    }
+
+    // ── Helpers ───────────────────────────────────────────────────
+    function showError(msg) {
+      const box = document.getElementById('error-box');
+      box.textContent  = msg;
+      box.style.display = 'block';
+    }
+    function clearError() {
+      document.getElementById('error-box').style.display = 'none';
+    }
+    function resetForm() {
+      ['spot','strike','maturity','rate','vol'].forEach(id => {
+        document.getElementById(id).classList.remove('invalid');
+      });
+      document.getElementById('spot').value    = '100';
+      document.getElementById('strike').value  = '100';
+      document.getElementById('maturity').value = '1.0';
+      document.getElementById('rate').value    = '0.05';
+      document.getElementById('vol').value     = '0.20';
+      document.getElementById('results').style.display = 'none';
+      clearError();
+    }
+
+    // Run health check on load
+    checkHealth();
+  </script>
+</body>
+</html>
