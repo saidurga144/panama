@@ -43,8 +43,6 @@ Follow these steps to execute the PanamaMatrix application.
 
 Open Command Prompt and navigate to the project directory:
 
-```cmd
-cd /d "C:\Users\SIVA SANKAR\OneDrive\Desktop\Panama"
 ```
 
 ### Step 2: Verify Java and Maven
