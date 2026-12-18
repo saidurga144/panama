@@ -116,14 +116,14 @@ async function calculatePrice() {
         }
 
         const r = data.result;
-        document.getElementById("callPrice").textContent = `$${fmt(r.callPrice, 4)}`;
-        document.getElementById("putPrice").textContent = `$${fmt(r.putPrice, 4)}`;
+        document.getElementById("callPrice").textContent = `₹${fmt(r.callPrice, 4)}`;
+        document.getElementById("putPrice").textContent = `₹${fmt(r.putPrice, 4)}`;
         document.getElementById("callMeta").textContent = `Delta: ${fmt(r.callDelta, 4)} · Theta: ${fmt(r.callTheta, 4)}`;
         document.getElementById("putMeta").textContent = `Delta: ${fmt(r.putDelta, 4)} · Theta: ${fmt(r.putTheta, 4)}`;
 
         document.getElementById("heroSpotStrike").textContent = `S=${inputs.spot} · K=${inputs.strike}`;
-        document.getElementById("heroCallPrice").textContent = `$${fmt(r.callPrice, 2)}`;
-        document.getElementById("heroPutPrice").textContent = `$${fmt(r.putPrice, 2)}`;
+        document.getElementById("heroCallPrice").textContent = `₹${fmt(r.callPrice, 2)}`;
+        document.getElementById("heroPutPrice").textContent = `₹${fmt(r.putPrice, 2)}`;
         document.getElementById("heroDeltaBar").style.width = `${Math.min(100, Math.max(8, Math.abs(r.callDelta) * 100))}%`;
         document.getElementById("heroGammaBar").style.width = `${Math.min(100, Math.max(8, r.gamma * 2400))}%`;
         document.getElementById("heroVegaBar").style.width = `${Math.min(100, Math.max(8, r.vega * 1.8))}%`;
