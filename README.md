@@ -43,8 +43,6 @@ Follow these steps to execute the PanamaMatrix application.
 
 Open Command Prompt and navigate to the project directory:
 
-```cmd
-cd /d "C:\Users\SIVA SANKAR\OneDrive\Desktop\Panama"
 ```
 
 ### Step 2: Verify Java and Maven
@@ -205,8 +203,3 @@ The planned development stages include:
 ## 12. Conclusion
 
 PanamaMatrix establishes a working Java 25 scalar Black–Scholes pricing baseline with input validation, option pricing, Greek calculations, and automated unit testing. This implementation provides the foundation for subsequent memory and computational performance optimization.
-
-## Commands 
-Run this application
-To see the health
-java -cp target/classes com.panamatrix.server.PanamaServer
