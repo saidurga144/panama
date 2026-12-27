@@ -1,0 +1,27 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99.9%)","Unit","Param: paths"
+"com.panamatrix.benchmark.NativeBenchmark.monteCarlo","avgt",1,10,0.441600,0.170582,"ms/op",10000
+"com.panamatrix.benchmark.NativeBenchmark.monteCarlo:gc.alloc.rate","avgt",1,10,1.584596,0.610725,"MB/sec",10000
+"com.panamatrix.benchmark.NativeBenchmark.monteCarlo:gc.alloc.rate.norm","avgt",1,10,691.064720,1.158568,"B/op",10000
+"com.panamatrix.benchmark.NativeBenchmark.monteCarlo:gc.count","avgt",1,10,0.000000,NaN,"counts",10000
+"com.panamatrix.benchmark.NativeBenchmark.monteCarlo","avgt",1,10,5.356792,0.177416,"ms/op",100000
+"com.panamatrix.benchmark.NativeBenchmark.monteCarlo:gc.alloc.rate","avgt",1,10,0.451005,0.014978,"MB/sec",100000
+"com.panamatrix.benchmark.NativeBenchmark.monteCarlo:gc.alloc.rate.norm","avgt",1,10,2533.229751,1.190389,"B/op",100000
+"com.panamatrix.benchmark.NativeBenchmark.monteCarlo:gc.count","avgt",1,10,0.000000,NaN,"counts",100000
+"com.panamatrix.benchmark.ScalarBenchmark.monteCarlo","avgt",1,10,0.305173,0.002772,"ms/op",10000
+"com.panamatrix.benchmark.ScalarBenchmark.monteCarlo:gc.alloc.rate","avgt",1,10,0.306555,0.002705,"MB/sec",10000
+"com.panamatrix.benchmark.ScalarBenchmark.monteCarlo:gc.alloc.rate.norm","avgt",1,10,98.129193,0.015103,"B/op",10000
+"com.panamatrix.benchmark.ScalarBenchmark.monteCarlo:gc.count","avgt",1,10,0.000000,NaN,"counts",10000
+"com.panamatrix.benchmark.ScalarBenchmark.monteCarlo","avgt",1,10,3.059985,0.014671,"ms/op",100000
+"com.panamatrix.benchmark.ScalarBenchmark.monteCarlo:gc.alloc.rate","avgt",1,10,0.036547,0.000147,"MB/sec",100000
+"com.panamatrix.benchmark.ScalarBenchmark.monteCarlo:gc.alloc.rate.norm","avgt",1,10,117.309142,0.131312,"B/op",100000
+"com.panamatrix.benchmark.ScalarBenchmark.monteCarlo:gc.count","avgt",1,10,0.000000,NaN,"counts",100000
+"com.panamatrix.benchmark.VectorBenchmark.monteCarlo","avgt",1,10,0.172927,0.003473,"ms/op",10000
+"com.panamatrix.benchmark.VectorBenchmark.monteCarlo:gc.alloc.rate","avgt",1,10,181.293537,3.603912,"MB/sec",10000
+"com.panamatrix.benchmark.VectorBenchmark.monteCarlo:gc.alloc.rate.norm","avgt",1,10,32881.214945,0.026353,"B/op",10000
+"com.panamatrix.benchmark.VectorBenchmark.monteCarlo:gc.count","avgt",1,10,12.000000,NaN,"counts",10000
+"com.panamatrix.benchmark.VectorBenchmark.monteCarlo:gc.time","avgt",1,10,35.000000,NaN,"ms",10000
+"com.panamatrix.benchmark.VectorBenchmark.monteCarlo","avgt",1,10,1.711157,0.027669,"ms/op",100000
+"com.panamatrix.benchmark.VectorBenchmark.monteCarlo:gc.alloc.rate","avgt",1,10,18.327388,0.297621,"MB/sec",100000
+"com.panamatrix.benchmark.VectorBenchmark.monteCarlo:gc.alloc.rate.norm","avgt",1,10,32891.928407,0.237134,"B/op",100000
+"com.panamatrix.benchmark.VectorBenchmark.monteCarlo:gc.count","avgt",1,10,1.000000,NaN,"counts",100000
+"com.panamatrix.benchmark.VectorBenchmark.monteCarlo:gc.time","avgt",1,10,4.000000,NaN,"ms",100000

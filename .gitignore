@@ -4,3 +4,4 @@ target/
 *.iml
 *.log
 .maven-cache/
+native/build/

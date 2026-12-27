@@ -1,6 +1,8 @@
 # PanamaMatrix – Quantitative Pricing Engine
 
-See the [Week 1 audit, architecture, commands and progress](docs/week-1.md). The Maven build targets JDK 22 or newer.
+See the [Week 1 audit, architecture, commands and progress](docs/week-1.md).
+
+Week 2 uses JDK 25 and the incubating Vector API. See the [Week 2 execution checklist](docs/week-2.md) for setup, verification and remaining phases.
 
 ## 1. Project Overview
 
