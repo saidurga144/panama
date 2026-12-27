@@ -1,5 +1,7 @@
 # PanamaMatrix – Quantitative Pricing Engine
 
+See the [Week 1 audit, architecture, commands and progress](docs/week-1.md). The Maven build targets JDK 22 or newer.
+
 ## 1. Project Overview
 
 PanamaMatrix is a Java-based quantitative pricing engine designed to calculate European Call and Put option prices using the Black–Scholes mathematical model.
