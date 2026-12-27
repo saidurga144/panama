@@ -1,0 +1,120 @@
+{
+  "generatedAt" : "2026-12-27T06:58:56.307504500Z",
+  "jdk" : "25.0.5.1",
+  "os" : "Windows 11",
+  "architecture" : "amd64",
+  "logicalProcessors" : 16,
+  "vectorLanes" : 4,
+  "configuration" : {
+    "forks" : 2,
+    "seed" : 42,
+    "mode" : "average time",
+    "heap" : "256m",
+    "iterationMillis" : 500,
+    "measurementIterations" : 3,
+    "warmupIterations" : 2
+  },
+  "measurements" : {
+    "1024" : {
+      "objectIngestion" : {
+        "milliseconds" : 0.023856173665215988,
+        "allocatedBytesPerOp" : 57344.35988704574,
+        "allocationMBPerSecond" : 2295.3871242548817
+      },
+      "offHeapIngestion" : {
+        "milliseconds" : 0.018317605842503425,
+        "allocatedBytesPerOp" : 0.2760213985718134,
+        "allocationMBPerSecond" : 0.014351881413755124
+      },
+      "scalarGreeks" : {
+        "milliseconds" : 0.31174218799668213,
+        "allocatedBytesPerOp" : 147460.40597100466,
+        "allocationMBPerSecond" : 451.4254407125195
+      },
+      "scalarPipeline" : {
+        "milliseconds" : 0.32717439193939524,
+        "allocatedBytesPerOp" : 147516.97186643747,
+        "allocationMBPerSecond" : 429.6468020639771
+      },
+      "scalarPrices" : {
+        "milliseconds" : 0.16350075459173416,
+        "allocatedBytesPerOp" : 57346.29756563465,
+        "allocationMBPerSecond" : 334.8197190724182
+      },
+      "vectorGreeks" : {
+        "milliseconds" : 0.08212986124568948,
+        "allocatedBytesPerOp" : 131073.15423200623,
+        "allocationMBPerSecond" : 1525.6919235997677
+      },
+      "vectorPipeline" : {
+        "milliseconds" : 0.0957319507544771,
+        "allocatedBytesPerOp" : 163841.445083942,
+        "allocationMBPerSecond" : 1643.0074149420777
+      },
+      "vectorPrices" : {
+        "milliseconds" : 0.08025160525338493,
+        "allocatedBytesPerOp" : 98305.12809987368,
+        "allocationMBPerSecond" : 1168.5728882993649
+      }
+    },
+    "16384" : {
+      "objectIngestion" : {
+        "milliseconds" : 0.37189102264128016,
+        "allocatedBytesPerOp" : 917509.6343162003,
+        "allocationMBPerSecond" : 2355.5943449658866
+      },
+      "offHeapIngestion" : {
+        "milliseconds" : 0.3008109079952926,
+        "allocatedBytesPerOp" : 4.525799330432137,
+        "allocationMBPerSecond" : 0.014329703212075169
+      },
+      "scalarGreeks" : {
+        "milliseconds" : 4.953490025702847,
+        "allocatedBytesPerOp" : 2359365.2924029436,
+        "allocationMBPerSecond" : 454.22109166431784
+      },
+      "scalarPipeline" : {
+        "milliseconds" : 4.931182756436599,
+        "allocatedBytesPerOp" : 2359425.375020715,
+        "allocationMBPerSecond" : 456.24491508469345
+      },
+      "scalarPrices" : {
+        "milliseconds" : 2.5292910196794423,
+        "allocatedBytesPerOp" : 917539.4778605358,
+        "allocationMBPerSecond" : 345.83306866158705
+      },
+      "vectorGreeks" : {
+        "milliseconds" : 1.2629920754679995,
+        "allocatedBytesPerOp" : 2097169.7315271166,
+        "allocationMBPerSecond" : 1586.8476577204563
+      },
+      "vectorPipeline" : {
+        "milliseconds" : 1.375038466954048,
+        "allocatedBytesPerOp" : 2621460.887989306,
+        "allocationMBPerSecond" : 1877.6996262719829
+      },
+      "vectorPrices" : {
+        "milliseconds" : 1.2664470099737148,
+        "allocatedBytesPerOp" : 1572881.760101823,
+        "allocationMBPerSecond" : 1186.206732641225
+      }
+    }
+  },
+  "maximumAbsoluteErrors" : {
+    "1024" : {
+      "callPrice" : 0.0,
+      "putPrice" : 0.0,
+      "delta" : 0.0,
+      "vega" : 0.0,
+      "theta" : 0.0
+    },
+    "16384" : {
+      "callPrice" : 0.0,
+      "putPrice" : 0.0,
+      "delta" : 0.0,
+      "vega" : 7.105427357601002E-15,
+      "theta" : 8.881784197001252E-16
+    }
+  },
+  "notes" : [ "Ingestion compares validated copies of pre-generated identical ticks.", "Pipeline latency is milliseconds per batch. Allocation rate is JMH GC profiler MB/sec.", "Off-heap buffer bytes exclude JVM and object overhead. Allocation bytes per op describe Java heap allocation.", "Scalar Greeks include the scalar pricing intermediates. Vector functions use the same CDF approximation." ]
+}

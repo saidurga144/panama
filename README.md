@@ -4,6 +4,8 @@ See the [Week 1 audit, architecture, commands and progress](docs/week-1.md).
 
 Week 2 uses JDK 25 and the incubating Vector API. See the [Week 2 execution checklist](docs/week-2.md) for setup, verification and remaining phases.
 
+Week 3 adds off-heap market ingestion, batch Black–Scholes pricing and Greeks. See the [Week 3 implementation guide](docs/week-3.md) for conventions, tests and benchmark commands.
+
 ## 1. Project Overview
 
 PanamaMatrix is a Java-based quantitative pricing engine designed to calculate European Call and Put option prices using the Black–Scholes mathematical model.
