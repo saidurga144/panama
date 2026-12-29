@@ -8,9 +8,17 @@ import java.util.*;
 
 /** Reproducible synthetic example. All prices and positions are illustrative. */
 public final class Week5RiskDemo {
+    public record Result(double marketValue, double historicalVar95, double monteCarloVar95, double monteCarloEs95) {}
     private Week5RiskDemo() {}
     public static void main(String[] args) throws Exception {
         Path directory = Path.of(args.length == 0 ? "reports" : args[0]);
+        var result = run(directory, Instant.now());
+        System.out.printf(Locale.ROOT, "Portfolio %.4f, historical VaR95 %.4f, Monte Carlo VaR95 %.4f%n",
+                result.marketValue(), result.historicalVar95(), result.monteCarloVar95());
+    }
+
+    /** Executes the complete synthetic workflow, including report serialization and file writes. */
+    public static Result run(Path directory, Instant calculatedAt) throws Exception {
         var call = Instrument.option("ACME-C-100", "ACME-C", new OptionContract("ACME", OptionContract.Kind.CALL,
                 100, .5, .04, .22, 100));
         var put = Instrument.option("BETA-P-50", "BETA-P", new OptionContract("BETA", OptionContract.Kind.PUT,
@@ -39,10 +47,10 @@ public final class Week5RiskDemo {
             var mc = engine.monteCarlo(portfolio, market, config, PortfolioRiskEngine.PricingMode.VECTOR, pool);
             var scenarios = StressTestRunner.standardScenarios();
             var stress = new ScenarioEngine().analyze(portfolio, market, scenarios, pool);
-            new RiskReportWriter().write(directory, Instant.now(), valuation, h, mc, config,
+            new RiskReportWriter().write(directory, calculatedAt, valuation, h, mc, config,
                     "252 synthetic one-day correlated lognormal returns, seed 12345", scenarios, stress);
-            System.out.printf(Locale.ROOT, "Portfolio %.4f, historical VaR95 %.4f, Monte Carlo VaR95 %.4f%n",
-                    valuation.marketValue(), h.statistics().valueAtRisk(), mc.statistics().valueAtRisk());
+            return new Result(valuation.marketValue(), h.statistics().valueAtRisk(), mc.statistics().valueAtRisk(),
+                    mc.statistics().expectedShortfall());
         }
     }
     public static List<Map<String, Double>> syntheticHistory() {

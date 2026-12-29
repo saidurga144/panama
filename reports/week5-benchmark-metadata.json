@@ -1,0 +1,17 @@
+{
+  "generatedAt" : "2026-12-29T17:49:09.707673200Z",
+  "jdk" : "25.0.5.1",
+  "os" : "Windows 11",
+  "architecture" : "amd64",
+  "logicalProcessors" : 16,
+  "workers" : 4,
+  "configuration" : {
+    "forks" : 2,
+    "heap" : "256m-512m",
+    "measurements" : 3,
+    "warmups" : 2,
+    "iterationMillis" : 300
+  },
+  "preflightMaxLossDifference" : 0.0,
+  "notes" : [ "End-to-end operations include validation, result construction and sorting for risk.", "Risk baseline is historical scalar or sequential vector Monte Carlo. Scenario baseline is sequential.", "Position throughput counts position-scenario valuations for scenario and risk operations.", "Microbenchmarks have no speedup baseline. CPU is normalized by logical processor count.", "Heap is sampled at iteration end. Virtual memory is committed virtual memory.", "The accuracy field is the maximum scalar/vector Monte Carlo loss difference in a separate preflight." ]
+}
