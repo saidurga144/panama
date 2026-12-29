@@ -11,6 +11,7 @@ public final class GreeksEngine {
 
     /** Uses a result produced for these same inputs. */
     public static GreeksResult calculate(double s, double k, double t, double r, double v, BlackScholesResult p) {
+        t = Math.max(0, t);
         double kd = k * p.discountFactor();
         if (t == 0 || v == 0) {
             boolean atKink = s == kd;

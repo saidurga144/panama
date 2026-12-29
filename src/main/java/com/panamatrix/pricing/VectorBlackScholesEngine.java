@@ -44,8 +44,8 @@ public final class VectorBlackScholesEngine {
         var terms = BlackScholesEngine.price(1, strike, years, rate, volatility);
         for (int i = offset; i < offset + length; i++)
             if (!Double.isFinite(spots[i]) || spots[i] <= 0) throw new IllegalArgumentException("Invalid spot at " + i);
-        int bound = offset + (years == 0 || volatility == 0 ? 0 : SPECIES.loopBound(length));
-        double scale = volatility * Math.sqrt(years);
+        int bound = offset + (years <= 0 || volatility == 0 ? 0 : SPECIES.loopBound(length));
+        double scale = volatility * Math.sqrt(Math.max(0, years));
         double drift = (rate + 0.5 * volatility * volatility) * years;
         double logStrike = Math.log(strike), kd = strike * terms.discountFactor();
         double thetaRate = rate * kd;
@@ -67,6 +67,7 @@ public final class VectorBlackScholesEngine {
                 DoubleVector density = pdf(d1);
                 n1.intoArray(out.callDelta, i);
                 n1.sub(1).intoArray(out.putDelta, i);
+                density.div(s.mul(scale)).intoArray(out.gamma, i);
                 s.mul(Math.sqrt(years)).mul(density).intoArray(out.vega, i);
                 DoubleVector common = s.mul(density).mul(-volatility / (2 * Math.sqrt(years)));
                 common.sub(n2.mul(thetaRate)).intoArray(out.callTheta, i);
@@ -78,7 +79,7 @@ public final class VectorBlackScholesEngine {
             if (prices) { out.callPrice[i] = p.callPrice(); out.putPrice[i] = p.putPrice(); }
             if (greeks) {
                 var g = GreeksEngine.calculate(spots[i], strike, years, rate, volatility, p);
-                out.callDelta[i] = g.callDelta(); out.putDelta[i] = g.putDelta(); out.vega[i] = g.callVega();
+                out.callDelta[i] = g.callDelta(); out.putDelta[i] = g.putDelta(); out.gamma[i] = g.gamma(); out.vega[i] = g.callVega();
                 out.callTheta[i] = g.callTheta(); out.putTheta[i] = g.putTheta();
             }
         }

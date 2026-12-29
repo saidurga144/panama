@@ -6,7 +6,8 @@ import java.util.concurrent.TimeUnit;
 /** Seeded synthetic ticks with independent evolving prices per symbol. */
 public final class MockMarketDataGenerator {
     private static final String[] SYMBOLS = {"AAPL", "MSFT", "GOOG", "TSLA", "NVDA"};
-    private final double[] prices = {190, 420, 165, 240, 125};
+    private static final double[] INITIAL_PRICES = {190, 420, 165, 240, 125};
+    private final double[] prices;
     private final SplittableRandom random;
     private final long startMillis;
     private final int ticksPerSecond;
@@ -17,16 +18,27 @@ public final class MockMarketDataGenerator {
     private long volume, timestamp;
 
     public MockMarketDataGenerator(long seed, long startMillis, int ticksPerSecond) {
-        if (startMillis < 0 || ticksPerSecond <= 0) throw new IllegalArgumentException("Invalid start or speed");
+        this(seed, startMillis, ticksPerSecond, SYMBOLS.length);
+    }
+
+    /** The first five instruments use the named symbols. Additional instruments use SIM-id. */
+    public MockMarketDataGenerator(long seed, long startMillis, int ticksPerSecond, int instrumentCount) {
+        if (startMillis < 0 || ticksPerSecond <= 0 || instrumentCount <= 0)
+            throw new IllegalArgumentException("Invalid start, speed or instrument count");
+        prices = java.util.Arrays.copyOf(INITIAL_PRICES, instrumentCount);
+        for (int i = INITIAL_PRICES.length; i < instrumentCount; i++) prices[i] = 100 + (i * 37L % 400);
         this.random = new SplittableRandom(seed);
         this.startMillis = startMillis;
         this.ticksPerSecond = ticksPerSecond;
     }
 
-    public static String symbolName(int id) { return SYMBOLS[id]; }
+    public static String symbolName(int id) {
+        if (id < 0) throw new IllegalArgumentException("Invalid instrument id");
+        return id < SYMBOLS.length ? SYMBOLS[id] : "SIM-" + id;
+    }
 
     private void advance() {
-        symbol = random.nextInt(SYMBOLS.length);
+        symbol = random.nextInt(prices.length);
         price = prices[symbol] *= Math.exp(0.0004 * random.nextGaussian());
         volume = random.nextLong(100, 5001);
         double halfSpread = Math.max(0.005, price * 0.0001);

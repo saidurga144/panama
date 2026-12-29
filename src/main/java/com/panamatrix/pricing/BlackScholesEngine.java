@@ -6,6 +6,7 @@ public final class BlackScholesEngine {
 
     public static BlackScholesResult price(double spot, double strike, double years, double rate, double volatility) {
         validate(spot, strike, years, rate, volatility);
+        years = Math.max(0, years);
         double discount = Math.exp(-rate * years);
         double discountedStrike = strike * discount;
         if (!Double.isFinite(discountedStrike) || !Double.isFinite(discount))
@@ -26,7 +27,7 @@ public final class BlackScholesEngine {
 
     private static void validate(double s, double k, double t, double r, double v) {
         if (!Double.isFinite(s) || !Double.isFinite(k) || !Double.isFinite(t)
-                || !Double.isFinite(r) || !Double.isFinite(v) || s <= 0 || k <= 0 || t < 0 || v < 0)
-            throw new IllegalArgumentException("Spot and strike must be positive, time and volatility non-negative, and all inputs finite");
+                || !Double.isFinite(r) || !Double.isFinite(v) || s <= 0 || k <= 0 || v < 0)
+            throw new IllegalArgumentException("Spot and strike must be positive, volatility non-negative, and all inputs finite");
     }
 }

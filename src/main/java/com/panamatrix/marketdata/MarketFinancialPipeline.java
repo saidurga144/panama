@@ -3,10 +3,11 @@ package com.panamatrix.marketdata;
 import com.panamatrix.greeks.GreeksEngine;
 import com.panamatrix.pricing.BlackScholesEngine;
 import com.panamatrix.pricing.VectorBlackScholesEngine;
+import com.panamatrix.pricing.FloatVectorBlackScholesEngine;
 
 /** Synchronously prices a tick batch into caller-owned reusable output. */
 public final class MarketFinancialPipeline {
-    public enum Mode { SCALAR, VECTOR }
+    public enum Mode { SCALAR, VECTOR, FLOAT_VECTOR }
 
     public void process(MarketDataBuffer ticks, FinancialResultsBuffer out, double strike, double years,
                         double rate, double volatility, Mode mode) {
@@ -28,6 +29,8 @@ public final class MarketFinancialPipeline {
         }
         if (mode == Mode.VECTOR) {
             VectorBlackScholesEngine.price(out.spots, count, strike, years, rate, volatility, out.prices);
+        } else if (mode == Mode.FLOAT_VECTOR) {
+            FloatVectorBlackScholesEngine.price(out.spots, count, strike, years, rate, volatility, out.prices, out.floatWorkspace());
         } else {
             for (int i = 0; i < count; i++) {
                 var p = BlackScholesEngine.price(out.spots[i], strike, years, rate, volatility);
