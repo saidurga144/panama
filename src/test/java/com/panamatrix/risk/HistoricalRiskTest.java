@@ -14,7 +14,6 @@ class HistoricalRiskTest {
     @Test void empiricalQuantilesAndFractionalTailAreIndependentReferences() throws Exception {
         var scenarios = new ArrayList<Map<String, Double>>();
         for (int loss = 1; loss <= 100; loss++) scenarios.add(Map.of("A", -loss / 100.0));
-        // A -100% return is outside this positive-price model.
         scenarios.removeLast();
         var result = new PortfolioRiskEngine().historical(stock, market, scenarios, new RiskSettings(1, Confidence.P95, 13),
                 PortfolioRiskEngine.PricingMode.SCALAR, null);
@@ -47,7 +46,6 @@ class HistoricalRiskTest {
             assertArrayEquals(scalar.distribution().sortedLosses(), vector.distribution().sortedLosses(), 1e-9);
             assertEquals(scalar.statistics().expectedShortfall(), vector.statistics().expectedShortfall(), 1e-9);
         }
-        // At expiry, the call is its intrinsic value and the stock is marked at the shocked spot.
         var up = engine.historical(portfolio, market, List.of(Map.of("A", .1)), settings,
                 PortfolioRiskEngine.PricingMode.SCALAR, null);
         assertEquals(up.baseValue() - (110 - 1000), up.statistics().valueAtRisk(), 1e-10);

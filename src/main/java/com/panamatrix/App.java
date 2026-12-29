@@ -25,7 +25,6 @@ public final class App {
             return;
         }
 
-        // Example only: S=100, K=100, T=1 year, r=5%, volatility=20%.
         OptionInputs inputs = new OptionInputs(100.0, 100.0, 1.0, 0.05, 0.20);
         OptionPricesAndGreeks result = BlackScholesPricer.price(inputs);
 

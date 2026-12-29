@@ -36,7 +36,6 @@ public class PricingController {
         }
     }
 
-    // ── Request / Response records ────────────────────────────────────────
 
     public record PriceRequest(
             double spot,

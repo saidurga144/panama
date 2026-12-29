@@ -5,7 +5,6 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Spring Boot Parent -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -13,21 +12,18 @@
         <relativePath/>
     </parent>
 
-    <!-- Project Information -->
     <groupId>com.panamatrix</groupId>
     <artifactId>panama-matrix</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <name>PanamaMatrix</name>
     <description>Black-Scholes Pricing Engine with REST API</description>
 
-    <!-- Properties -->
     <properties>
         <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.12.2</junit.version>
     </properties>
 
-    <!-- Dependencies -->
     <dependencies>
 
         <dependency>
@@ -36,20 +32,17 @@
             <version>4.0.0</version>
         </dependency>
 
-        <!-- Spring Boot Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-        <!-- Spring Boot Testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
 
-        <!-- JUnit 5 -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -59,7 +52,6 @@
 
     </dependencies>
 
-    <!-- Build Configuration -->
     <build>
         <plugins>
 

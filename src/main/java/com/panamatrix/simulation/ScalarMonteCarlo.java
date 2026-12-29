@@ -23,7 +23,6 @@ public final class ScalarMonteCarlo {
             double payoff = discount * Math.max(type == Type.CALL
                     ? terminal - inputs.strike() : inputs.strike() - terminal, 0.0);
             if (!Double.isFinite(payoff)) throw new ArithmeticException("Non-finite simulated payoff");
-            // Welford's online variance avoids storing every payoff.
             double delta = payoff - mean;
             mean += delta / (i + 1.0);
             m2 += delta * (payoff - mean);

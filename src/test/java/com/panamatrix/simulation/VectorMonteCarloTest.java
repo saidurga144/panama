@@ -30,7 +30,6 @@ class VectorMonteCarloTest {
         assertThrows(IllegalArgumentException.class, () -> vector.simulate(inputs, ScalarMonteCarlo.Type.CALL, 1, 42));
         var first = vector.simulate(inputs, ScalarMonteCarlo.Type.CALL, 5000, 7);
         var second = vector.simulate(inputs, ScalarMonteCarlo.Type.CALL, 5000, 7);
-        // Vector intrinsics may round differently across JVM compilation tiers.
         assertEquals(first.price(), second.price(), 1e-12);
         assertEquals(first.standardError(), second.standardError(), 1e-12);
         assertEquals(first.paths(), second.paths());

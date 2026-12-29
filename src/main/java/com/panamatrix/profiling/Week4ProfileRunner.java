@@ -65,7 +65,6 @@ public final class Week4ProfileRunner {
                 return ticks.prices.callPrice[n - 1];
             });
             for (var entry : cases.entrySet()) {
-                // Warm the workload before recording. Each case uses the same process.
                 long warmEnd = System.nanoTime() + 500_000_000L;
                 do { sink = entry.getValue().call(); } while (System.nanoTime() < warmEnd);
                 Path file = dir.resolve(entry.getKey() + ".jfr");

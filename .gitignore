@@ -5,3 +5,4 @@ target/
 *.log
 .maven-cache/
 native/build/
+reports/

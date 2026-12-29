@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class BlackScholesPricerTest {
-    // The CDF approximation's small tail error propagates into option prices.
     private static final double TOLERANCE = 1.0e-5;
 
     @Test
