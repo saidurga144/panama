@@ -1,8 +1,8 @@
 {
-  "calculationTimestamp" : "2026-12-29T17:43:44.201304800Z",
+  "calculationTimestamp" : "2026-12-29T17:51:53.310413400Z",
   "portfolioId" : "synthetic-demo",
   "portfolio" : {
-    "calculationTimestamp" : "2026-12-29T17:43:44.201304800Z",
+    "calculationTimestamp" : "2026-12-29T17:51:53.310413400Z",
     "portfolioId" : "synthetic-demo",
     "valuation" : {
       "portfolioId" : "synthetic-demo",
@@ -104,9 +104,9 @@
       "theta" : 2002.392162124701
     },
     "greekUnits" : {
+      "delta" : "signed underlying units, summed across symbols",
       "vega" : "currency per 1.00 absolute volatility change",
-      "theta" : "currency per year of calendar time",
-      "delta" : "signed underlying units, summed across symbols"
+      "theta" : "currency per year of calendar time"
     }
   },
   "monteCarloConfiguration" : {
@@ -122,20 +122,8 @@
     }
   },
   "historicalSource" : "252 synthetic one-day correlated lognormal returns, seed 12345",
-  "assumptions" : [ "European options without dividends, repriced using Black-Scholes.", "Risk horizons use 252 trading days per year; option maturity decreases by the horizon.", "Historical returns are simple returns over the stated horizon.", "Monte Carlo uses correlated lognormal underlying prices with common annual volatility and drift.", "Correlation is the common Brownian factor correlation. Implied volatilities and rates remain fixed for VaR.", "VaR is the nearest-rank empirical loss quantile. Expected shortfall averages the worst tail mass with a fractional boundary observation.", "Loss equals baseline value minus scenario value. Gains can produce negative VaR. VaR is not a maximum loss.", "Stress shocks are instantaneous. Spot and volatility shifts are relative, and rate shifts are absolute percentage-point changes." ],
+  "assumptions" : [ "European options without dividends, repriced using Black-Scholes.", "Risk horizons use 252 trading days per year; option maturity decreases by the horizon. Horizons beyond expiry are rejected.", "Historical returns are simple returns over the stated horizon.", "Monte Carlo uses correlated lognormal underlying prices with common annual volatility and drift.", "Correlation is the common Brownian factor correlation. Implied volatilities and rates remain fixed for VaR.", "VaR is the nearest-rank empirical loss quantile. Expected shortfall averages the worst tail mass with a fractional boundary observation.", "Loss equals baseline value minus scenario value. Gains can produce negative VaR. VaR is not a maximum loss.", "Stress shocks are instantaneous. Spot and volatility shifts are relative, and rate shifts are absolute percentage-point changes." ],
   "historical" : {
-    "model" : "historical",
-    "baseValue" : 6656.4968195587135,
-    "horizonTradingDays" : 1,
-    "selectedStatistics" : {
-      "observations" : 252,
-      "confidence" : "P95",
-      "valueAtRisk" : 375.4998201635881,
-      "expectedShortfall" : 432.2688523468747,
-      "meanLoss" : 0.9898170372135895,
-      "worstLoss" : 601.3170581709583,
-      "tailObservations" : 12.6
-    },
     "allConfidenceLevels" : [ {
       "observations" : 252,
       "confidence" : "P95",
@@ -152,21 +140,21 @@
       "meanLoss" : 0.9898170372135895,
       "worstLoss" : 601.3170581709583,
       "tailObservations" : 2.52
-    } ]
-  },
-  "monteCarlo" : {
-    "model" : "monte-carlo-gbm",
+    } ],
+    "model" : "historical",
     "baseValue" : 6656.4968195587135,
     "horizonTradingDays" : 1,
     "selectedStatistics" : {
-      "observations" : 20000,
+      "observations" : 252,
       "confidence" : "P95",
-      "valueAtRisk" : 323.46197995206785,
-      "expectedShortfall" : 413.6776187243066,
-      "meanLoss" : 0.7158924706240632,
-      "worstLoss" : 1013.6558684319298,
-      "tailObservations" : 1000.0
-    },
+      "valueAtRisk" : 375.4998201635881,
+      "expectedShortfall" : 432.2688523468747,
+      "meanLoss" : 0.9898170372135895,
+      "worstLoss" : 601.3170581709583,
+      "tailObservations" : 12.6
+    }
+  },
+  "monteCarlo" : {
     "allConfidenceLevels" : [ {
       "observations" : 20000,
       "confidence" : "P95",
@@ -183,7 +171,19 @@
       "meanLoss" : 0.7158924706240632,
       "worstLoss" : 1013.6558684319298,
       "tailObservations" : 200.0
-    } ]
+    } ],
+    "model" : "monte-carlo-gbm",
+    "baseValue" : 6656.4968195587135,
+    "horizonTradingDays" : 1,
+    "selectedStatistics" : {
+      "observations" : 20000,
+      "confidence" : "P95",
+      "valueAtRisk" : 323.46197995206785,
+      "expectedShortfall" : 413.6776187243066,
+      "meanLoss" : 0.7158924706240632,
+      "worstLoss" : 1013.6558684319298,
+      "tailObservations" : 1000.0
+    }
   },
   "stressTests" : [ {
     "shock" : {

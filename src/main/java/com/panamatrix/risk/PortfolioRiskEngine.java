@@ -69,6 +69,9 @@ public final class PortfolioRiskEngine {
         for (int s = 0; s < symbols.length; s++) baseSpots[s] = market.requirePrice(symbols[s]);
         for (int p = 0; p < units.length; p++) {
             var position = portfolio.positions().get(p);
+            var option = position.instrument().option();
+            if (option != null && settings.horizonYears() > option.yearsToMaturity())
+                throw new IllegalArgumentException("Risk horizon exceeds option maturity for " + position.instrument().id());
             indices[p] = Arrays.binarySearch(symbols, position.instrument().underlying());
             units[p] = position.signedUnits();
         }

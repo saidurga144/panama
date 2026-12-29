@@ -57,6 +57,8 @@ public final class PortfolioManager {
         double price = spot;
         if (p.instrument().type() == Instrument.Type.OPTION) {
             var o = p.instrument().option();
+            if (horizonYears > o.yearsToMaturity())
+                throw new IllegalArgumentException("Scenario horizon exceeds option maturity for " + p.instrument().id());
             var b = BlackScholesEngine.price(spot, o.strike(), Math.max(0, o.yearsToMaturity() - horizonYears),
                     o.rate() + rateShift, o.volatility() * (1 + relativeVolShift));
             price = o.kind() == OptionContract.Kind.CALL ? b.callPrice() : b.putPrice();

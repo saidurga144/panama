@@ -62,4 +62,13 @@ class HistoricalRiskTest {
         }
         assertThrows(IllegalArgumentException.class, () -> new LossDistribution(new double[]{Double.NaN}));
     }
+
+    @Test void rejectsHorizonsBeyondOptionExpiry() {
+        var option = Instrument.option("C", "C", new OptionContract("A", OptionContract.Kind.CALL, 100, .5, .05, .2, 100));
+        var p = new Portfolio("expiry", List.of(new PortfolioPosition(option, 1, 5, PortfolioPosition.Direction.LONG)));
+        assertThrows(IllegalArgumentException.class, () -> new PortfolioRiskEngine().historical(p, market,
+                List.of(Map.of("A", 0.0)), new RiskSettings(252, Confidence.P95, 1),
+                PortfolioRiskEngine.PricingMode.VECTOR, null));
+        assertThrows(IllegalArgumentException.class, () -> PortfolioManager.valueAt(p.positions().getFirst(), 100, 0, 0, 1));
+    }
 }

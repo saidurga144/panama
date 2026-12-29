@@ -31,7 +31,7 @@ public final class RiskReportWriter {
         report.put("portfolio", summary);
         report.put("monteCarloConfiguration", config); report.put("historicalSource", historicalSource);
         report.put("assumptions", List.of("European options without dividends, repriced using Black-Scholes.",
-                "Risk horizons use 252 trading days per year; option maturity decreases by the horizon.",
+                "Risk horizons use 252 trading days per year; option maturity decreases by the horizon. Horizons beyond expiry are rejected.",
                 "Historical returns are simple returns over the stated horizon.",
                 "Monte Carlo uses correlated lognormal underlying prices with common annual volatility and drift.",
                 "Correlation is the common Brownian factor correlation. Implied volatilities and rates remain fixed for VaR.",

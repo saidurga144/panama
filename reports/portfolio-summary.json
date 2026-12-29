@@ -1,5 +1,5 @@
 {
-  "calculationTimestamp" : "2026-12-29T17:43:44.201304800Z",
+  "calculationTimestamp" : "2026-12-29T17:51:53.310413400Z",
   "portfolioId" : "synthetic-demo",
   "valuation" : {
     "portfolioId" : "synthetic-demo",
@@ -101,8 +101,8 @@
     "theta" : 2002.392162124701
   },
   "greekUnits" : {
+    "delta" : "signed underlying units, summed across symbols",
     "vega" : "currency per 1.00 absolute volatility change",
-    "theta" : "currency per year of calendar time",
-    "delta" : "signed underlying units, summed across symbols"
+    "theta" : "currency per year of calendar time"
   }
 }
