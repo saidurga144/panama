@@ -1,5 +1,7 @@
 # Week 3 — Market data, pricing and Greeks
 
+The current acceptance workflow, including float SIMD, vector Gamma and 100,000-instrument measurements, is documented in [WEEK3_REPORT.md](WEEK3_REPORT.md). This page retains the earlier Week 3 audit and measurements.
+
 ## Audit and execution checklist
 
 The repository uses `com.panamatrix`, Maven, JDK 25 and the incubating Vector API. The existing Week 1 `FloatBuffer` owns a confined arena. Week 2 provides scalar, vector and native Monte Carlo engines, a C library and Panama bindings. The initial audit ran all 14 existing tests with the Windows DLL present. All passed.

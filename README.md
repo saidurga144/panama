@@ -2,6 +2,15 @@
 
 PanamaMatrix is a Java 25 quantitative pricing engine for European options. It includes Black–Scholes prices and Greeks, scalar and SIMD Monte Carlo, native C integration, off-heap market ingestion, and bounded parallel processing.
 
+The complete [Week 3 market-data and pricing application](docs/WEEK3_REPORT.md) supports seeded instrument universes, reusable off-heap batches, scalar pricing, and double or float SIMD. Run its acceptance tests, demo and benchmarks from PowerShell
+
+```powershell
+& .\native\build.ps1
+& .\scripts\run-week3.ps1
+```
+
+Use `-Quick` for a smoke benchmark or `-SkipBenchmarks` for tests and the 100,000-tick demo. The full benchmark writes measured CSV and JSON reports under `reports`.
+
 Week 5 adds portfolio valuation, aggregated Greeks, historical and Monte Carlo VaR, expected shortfall, and parallel stress testing. The [Week 5 report](docs/WEEK5_REPORT.md) explains the models, conventions and measured results.
 
 ## Week 5 workflow
