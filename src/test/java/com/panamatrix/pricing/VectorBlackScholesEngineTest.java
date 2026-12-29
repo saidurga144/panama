@@ -11,7 +11,7 @@ class VectorBlackScholesEngineTest {
             double[] spots = new double[n];
             for (int i = 0; i < n; i++) spots[i] = 60 + (i % 101) * .8;
             for (double[] terms : new double[][]{{100, 1, .05, .2}, {100, 2, -.01, .35},
-                    {100, 0, .05, .2}, {100, 1, 0, 0}}) {
+                    {100, 0, .05, .2}, {100, -1, .05, .2}, {100, 1, 0, 0}}) {
                 var out = new BatchPricingResult(n);
                 VectorBlackScholesEngine.price(spots, n, terms[0], terms[1], terms[2], terms[3], out);
                 for (int i = 0; i < n; i++) {
@@ -21,6 +21,7 @@ class VectorBlackScholesEngineTest {
                     assertEquals(p.putPrice(), out.putPrice[i], 1e-9);
                     assertEquals(g.callDelta(), out.callDelta[i], 1e-12);
                     assertEquals(g.putDelta(), out.putDelta[i], 1e-12);
+                    assertEquals(g.gamma(), out.gamma[i], 1e-12);
                     assertEquals(g.callVega(), out.vega[i], 1e-9);
                     assertEquals(g.callTheta(), out.callTheta[i], 1e-9);
                     assertEquals(g.putTheta(), out.putTheta[i], 1e-9);

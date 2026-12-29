@@ -24,6 +24,8 @@ class GreeksEngineTest {
         assertTrue(g.callDelta() >= 0 && g.callDelta() <= 1);
         assertTrue(g.putDelta() >= -1 && g.putDelta() <= 0);
         assertTrue(g.callVega() >= 0);
+        double gamma = (price(s + h, t, v, true) - 2 * price(s, t, v, true) + price(s - h, t, v, true)) / (h * h);
+        assertEquals(gamma, g.gamma(), 3e-4);
         assertEquals(g.callVega() / 100, g.callVegaPerPercentagePoint());
         assertEquals(g.putTheta() / 365, g.putThetaPerDay());
     }
@@ -33,6 +35,7 @@ class GreeksEngineTest {
         assertEquals(1, expiry.callDelta());
         assertEquals(0, expiry.callVega());
         assertTrue(Double.isNaN(expiry.callTheta()));
+        assertEquals(expiry, GreeksEngine.calculate(110, 100, -1, .05, .2));
         var kink = GreeksEngine.calculate(100, 100, 1, 0, 0);
         assertTrue(Double.isNaN(kink.callDelta()));
         assertTrue(kink.callVega() > 0);

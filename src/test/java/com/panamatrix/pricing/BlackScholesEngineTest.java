@@ -22,7 +22,19 @@ class BlackScholesEngineTest {
         assertEquals(100 - 100 * Math.exp(-.05), deterministic.callPrice(), 1e-12);
         assertEquals(0, deterministic.putPrice());
         assertThrows(IllegalArgumentException.class, () -> BlackScholesEngine.price(0, 100, 1, .05, .2));
-        assertThrows(IllegalArgumentException.class, () -> BlackScholesEngine.price(100, 100, -1, .05, .2));
+        assertEquals(10, BlackScholesEngine.price(110, 100, -1, .05, .2).callPrice());
         assertThrows(IllegalArgumentException.class, () -> BlackScholesEngine.price(100, 100, 1, .05, Double.NaN));
+    }
+
+    @Test void extremeButFiniteInputsRemainFinite() {
+        for (double spot : new double[]{1e-100, 1e-10, 1, 100, 1e10, 1e100}) {
+            for (double volatility : new double[]{0, .000001, .2, 5, 100}) {
+                var p = BlackScholesEngine.price(spot, 100, 1, .05, volatility);
+                assertTrue(Double.isFinite(p.callPrice()) && Double.isFinite(p.putPrice()));
+                assertTrue(p.callPrice() >= 0 && p.putPrice() >= 0);
+                assertEquals(spot - 100 * Math.exp(-.05), p.callPrice() - p.putPrice(), Math.max(1e-10, spot * 1e-14));
+            }
+        }
+        assertThrows(IllegalArgumentException.class, () -> BlackScholesEngine.price(100, 100, Double.NaN, .05, .2));
     }
 }
