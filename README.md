@@ -2,6 +2,25 @@
 
 PanamaMatrix is a Java 25 quantitative pricing engine for European options. It includes Black–Scholes prices and Greeks, scalar and SIMD Monte Carlo, native C integration, off-heap market ingestion, and bounded parallel processing.
 
+Week 5 adds portfolio valuation, aggregated Greeks, historical and Monte Carlo VaR, expected shortfall, and parallel stress testing. The [Week 5 report](docs/WEEK5_REPORT.md) explains the models, conventions and measured results.
+
+## Week 5 workflow
+
+With JDK 25 and Maven configured, run from the repository root in PowerShell.
+
+```powershell
+& .\native\build.ps1
+& .\scripts\run-week5.ps1
+```
+
+Use `& .\scripts\run-week5.ps1 -SkipBenchmarks` for tests and synthetic risk reports, or add `-Quick` for a shorter benchmark run. The full workflow writes portfolio and stress reports under `reports`.
+
+- [Risk summary](reports/week5-risk-summary.json)
+- [VaR results](reports/var-results.csv)
+- [Stress results](reports/week5-stress-test-results.csv)
+- [Portfolio benchmarks](reports/week5-portfolio-benchmark.csv)
+- [End-to-end timings](reports/week5-workflow-timing.csv)
+
 ## Getting started
 
 Install JDK 25, Maven 3.9 or later, and the Visual Studio C++ Build Tools for the Windows native library. Run these commands in PowerShell from the repository root.
