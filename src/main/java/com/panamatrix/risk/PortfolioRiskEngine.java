@@ -1,6 +1,7 @@
 package com.panamatrix.risk;
 
 import com.panamatrix.marketdata.BatchProcessor;
+import com.panamatrix.marketdata.ConcurrentMarketDataProcessor;
 import com.panamatrix.marketdata.RangeDispatcher;
 import com.panamatrix.portfolio.*;
 import com.panamatrix.pricing.*;
@@ -33,6 +34,29 @@ public final class PortfolioRiskEngine {
                 (from, to, spots, base) -> {
                     for (int s = 0; s < base.length; s++)
                         for (int i = from; i < to; i++) spots[s][i - from] = checkedSpot(base[s] * (1 + returns[s][i]));
+                });
+    }
+
+    /** Simulates correlated lognormal prices with one reproducible random stream per scenario. */
+    public RiskResult monteCarlo(Portfolio portfolio, MarketSnapshot market, MonteCarloRiskConfig config,
+            PricingMode mode, BatchProcessor pool) throws InterruptedException {
+        if (config == null) throw new IllegalArgumentException("Monte Carlo configuration is required");
+        String[] symbols = symbols(portfolio, market);
+        double dt = config.settings().horizonYears(), vol = config.annualVolatility();
+        double drift = (config.annualDrift() - .5 * vol * vol) * dt;
+        double scale = vol * Math.sqrt(dt), commonWeight = Math.sqrt(config.correlation());
+        double independentWeight = Math.sqrt(1 - config.correlation());
+        return evaluate("monte-carlo-gbm", portfolio, market, symbols, config.scenarios(), config.settings(), mode, pool,
+                (from, to, spots, base) -> {
+                    for (int i = from; i < to; i++) {
+                        long seed = ConcurrentMarketDataProcessor.mix(config.seed() + 0x9e3779b97f4a7c15L * (i + 1L));
+                        var random = new SplittableRandom(seed);
+                        double common = commonWeight * random.nextGaussian();
+                        for (int s = 0; s < base.length; s++) {
+                            double z = common + independentWeight * random.nextGaussian();
+                            spots[s][i - from] = checkedSpot(base[s] * Math.exp(drift + scale * z));
+                        }
+                    }
                 });
     }
 
