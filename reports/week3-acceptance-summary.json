@@ -1,0 +1,1026 @@
+{
+  "generatedAt" : "2026-12-29T18:11:52.127755400Z",
+  "jdk" : "25.0.5.1",
+  "os" : "Windows 11",
+  "architecture" : "amd64",
+  "logicalProcessors" : 16,
+  "doubleLanes" : 4,
+  "floatLanes" : 8,
+  "floatVectorBits" : 256,
+  "configuration" : {
+    "warmups" : 2,
+    "iterationMillis" : 300,
+    "heap" : "256m-512m",
+    "seed" : 42,
+    "measurements" : 3,
+    "averageForks" : 2,
+    "sampleForks" : 1
+  },
+  "maximumAbsoluteErrorsVsScalar" : {
+    "floatVector" : {
+      "callPrice" : 2.71722421913978E-5,
+      "putPrice" : 3.120594971051105E-5,
+      "callDelta" : 6.279173510037594E-7,
+      "putDelta" : 6.279173510037594E-7,
+      "gamma" : 1.939302463754844E-8,
+      "vega" : 4.6849796017767176E-5,
+      "callTheta" : 4.365216216939416E-6,
+      "putTheta" : 4.051136967664348E-6
+    },
+    "doubleVector" : {
+      "callPrice" : 1.4210854715202004E-14,
+      "putPrice" : 7.105427357601002E-15,
+      "callDelta" : 0.0,
+      "putDelta" : 0.0,
+      "gamma" : 0.0,
+      "vega" : 0.0,
+      "callTheta" : 8.881784197001252E-16,
+      "putTheta" : 4.440892098500626E-16
+    },
+    "floatSimdUsed" : true
+  },
+  "notes" : [ "Average-time and sampled-latency runs are separate JMH executions.", "Ingestion copies pre-generated identical ticks. End-to-end includes seeded generation, ingestion, reading and pricing.", "Allocation is Java heap allocation. Explicit off-heap and float scratch sizes exclude JVM overhead.", "Heap usage is sampled at iteration end; virtual memory is committed virtual memory.", "Heap utilization uses the configured 512 MiB maximum. Off-heap utilization describes the logical batch occupancy.", "Float SIMD uses a reusable workspace and falls back to double for unsupported inputs.", "Price and Greek errors are absolute maxima on 100,000 deterministic spots with standard terms.", "Sample percentiles describe complete batches and depend on JMH sampling and host scheduling." ],
+  "measurements" : [ {
+    "benchmark" : "floatEndToEnd",
+    "instruments" : 1000,
+    "milliseconds" : 0.07505073713956262,
+    "scoreErrorMs" : 0.007226537796944929,
+    "instrumentsPerSecond" : 1.3324319495229248E7,
+    "speedup" : 2.326252412637274,
+    "offHeapBufferBytes" : 48000,
+    "floatWorkspaceBytes" : 4032,
+    "metrics" : {
+      "gc.alloc.rate" : 1628.1017962346975,
+      "gc.alloc.rate.norm" : 128213.21521369963,
+      "gc.count" : 20.0,
+      "gc.time" : 42.0,
+      "runtime.cpu.utilization" : 0.06539139131715771,
+      "runtime.heap.used" : 8.359708266666667E7,
+      "runtime.process.virtual" : 4.03847168E8
+    },
+    "heapUtilizationRatio" : 0.155711700518926,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "floatEndToEnd",
+    "instruments" : 10000,
+    "milliseconds" : 0.7007179604165018,
+    "scoreErrorMs" : 0.06379829483114509,
+    "instrumentsPerSecond" : 1.427107704511537E7,
+    "speedup" : 2.483774153287569,
+    "offHeapBufferBytes" : 480000,
+    "floatWorkspaceBytes" : 40032,
+    "metrics" : {
+      "gc.alloc.rate" : 1741.168698803899,
+      "gc.alloc.rate.norm" : 1280245.1067330544,
+      "gc.count" : 22.0,
+      "gc.time" : 47.0,
+      "runtime.cpu.utilization" : 0.07075711600812305,
+      "runtime.heap.used" : 7.159494266666667E7,
+      "runtime.process.virtual" : 4.05041152E8
+    },
+    "heapUtilizationRatio" : 0.13335597266753516,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "floatEndToEnd",
+    "instruments" : 100000,
+    "milliseconds" : 7.271537756484707,
+    "scoreErrorMs" : 0.3059274869897051,
+    "instrumentsPerSecond" : 1.3752249297037713E7,
+    "speedup" : 2.4415105600202778,
+    "offHeapBufferBytes" : 4800000,
+    "floatWorkspaceBytes" : 400032,
+    "metrics" : {
+      "gc.alloc.rate" : 1675.9352208285711,
+      "gc.alloc.rate.norm" : 1.2800441210220674E7,
+      "gc.count" : 21.0,
+      "gc.time" : 46.0,
+      "runtime.cpu.utilization" : 0.063605036358597,
+      "runtime.heap.used" : 8.632362533333333E7,
+      "runtime.process.virtual" : 4.083329706666667E8
+    },
+    "heapUtilizationRatio" : 0.16079028199116388,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "floatGreeks",
+    "instruments" : 1000,
+    "milliseconds" : 0.0486599705994463,
+    "scoreErrorMs" : 0.0500160310137295,
+    "instrumentsPerSecond" : 2.0550772794987652E7,
+    "speedup" : 2.932819964494895,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 4032,
+    "metrics" : {
+      "gc.alloc.rate" : 2114.802656290535,
+      "gc.alloc.rate.norm" : 96001.39201168403,
+      "gc.count" : 26.0,
+      "gc.time" : 45.0,
+      "runtime.cpu.utilization" : 0.07226306911749912,
+      "runtime.heap.used" : 5.2790770666666664E7,
+      "runtime.process.virtual" : 3.979598506666667E8
+    },
+    "heapUtilizationRatio" : 0.09833047290643056,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "floatGreeks",
+    "instruments" : 10000,
+    "milliseconds" : 0.3276672517867351,
+    "scoreErrorMs" : 0.0154769658291111,
+    "instrumentsPerSecond" : 3.051876544107185E7,
+    "speedup" : 4.514382642145206,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 40032,
+    "metrics" : {
+      "gc.alloc.rate" : 2790.6881181044378,
+      "gc.alloc.rate.norm" : 960009.3039274014,
+      "gc.count" : 34.0,
+      "gc.time" : 42.0,
+      "runtime.cpu.utilization" : 0.07024854395446177,
+      "runtime.heap.used" : 7.101592E7,
+      "runtime.process.virtual" : 3.988077226666667E8
+    },
+    "heapUtilizationRatio" : 0.1322774589061737,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "floatGreeks",
+    "instruments" : 100000,
+    "milliseconds" : 3.4497025319327954,
+    "scoreErrorMs" : 0.22161735212553108,
+    "instrumentsPerSecond" : 2.898800666849733E7,
+    "speedup" : 4.3144451106870605,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 400032,
+    "metrics" : {
+      "gc.alloc.rate" : 2651.4267252512313,
+      "gc.alloc.rate.norm" : 9600097.991775658,
+      "gc.count" : 32.0,
+      "gc.time" : 43.0,
+      "runtime.cpu.utilization" : 0.06402338794243806,
+      "runtime.heap.used" : 9.221696E7,
+      "runtime.process.virtual" : 3.986937173333333E8
+    },
+    "heapUtilizationRatio" : 0.1717674732208252,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "floatPipeline",
+    "instruments" : 1000,
+    "milliseconds" : 0.04280977217608545,
+    "scoreErrorMs" : 0.004898579563742995,
+    "instrumentsPerSecond" : 2.3359152575883683E7,
+    "speedup" : 3.4912321934753012,
+    "offHeapBufferBytes" : 48000,
+    "floatWorkspaceBytes" : 4032,
+    "metrics" : {
+      "gc.alloc.rate" : 2850.2546936387566,
+      "gc.alloc.rate.norm" : 128001.2928257278,
+      "gc.count" : 35.0,
+      "gc.time" : 48.0,
+      "runtime.cpu.utilization" : 0.06800383936075428,
+      "runtime.heap.used" : 9.5705648E7,
+      "runtime.process.virtual" : 4.038621866666667E8
+    },
+    "heapUtilizationRatio" : 0.17826566100120544,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "floatPipeline",
+    "instruments" : 10000,
+    "milliseconds" : 0.43720962385274964,
+    "scoreErrorMs" : 0.0393229744820002,
+    "instrumentsPerSecond" : 2.2872323605044793E7,
+    "speedup" : 3.4802927926869183,
+    "offHeapBufferBytes" : 480000,
+    "floatWorkspaceBytes" : 40032,
+    "metrics" : {
+      "gc.alloc.rate" : 2789.525193350483,
+      "gc.alloc.rate.norm" : 1280013.2427968609,
+      "gc.count" : 33.0,
+      "gc.time" : 47.0,
+      "runtime.cpu.utilization" : 0.06477405529187735,
+      "runtime.heap.used" : 8.7579512E7,
+      "runtime.process.virtual" : 4.03881984E8
+    },
+    "heapUtilizationRatio" : 0.1631295531988144,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "floatPipeline",
+    "instruments" : 100000,
+    "milliseconds" : 4.649217461392774,
+    "scoreErrorMs" : 0.199243039104268,
+    "instrumentsPerSecond" : 2.1508996047270894E7,
+    "speedup" : 3.3628711316032827,
+    "offHeapBufferBytes" : 4800000,
+    "floatWorkspaceBytes" : 400032,
+    "metrics" : {
+      "gc.alloc.rate" : 2621.312294278943,
+      "gc.alloc.rate.norm" : 1.2800139271775447E7,
+      "gc.count" : 32.0,
+      "gc.time" : 46.0,
+      "runtime.cpu.utilization" : 0.067959275848579,
+      "runtime.heap.used" : 1.0975183066666667E8,
+      "runtime.process.virtual" : 4.08178688E8
+    },
+    "heapUtilizationRatio" : 0.20442871501048407,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "floatPrices",
+    "instruments" : 1000,
+    "milliseconds" : 0.029626330321611504,
+    "scoreErrorMs" : 0.0031055561031164748,
+    "instrumentsPerSecond" : 3.375375853655863E7,
+    "speedup" : 2.6075218030942358,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 4032,
+    "metrics" : {
+      "gc.alloc.rate" : 2059.5909827973273,
+      "gc.alloc.rate.norm" : 64000.844346152146,
+      "gc.count" : 25.0,
+      "gc.time" : 40.0,
+      "runtime.cpu.utilization" : 0.06703625864400627,
+      "runtime.heap.used" : 1.17907744E8,
+      "runtime.process.virtual" : 3.96877824E8
+    },
+    "heapUtilizationRatio" : 0.21962028741836548,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "floatPrices",
+    "instruments" : 10000,
+    "milliseconds" : 0.2776187564757595,
+    "scoreErrorMs" : 0.018084629400983123,
+    "instrumentsPerSecond" : 3.602062096576373E7,
+    "speedup" : 2.786787208349286,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 40032,
+    "metrics" : {
+      "gc.alloc.rate" : 2196.4438754565326,
+      "gc.alloc.rate.norm" : 640007.8967397311,
+      "gc.count" : 27.0,
+      "gc.time" : 42.0,
+      "runtime.cpu.utilization" : 0.06757466788086236,
+      "runtime.heap.used" : 9.436795066666667E7,
+      "runtime.process.virtual" : 3.969262933333333E8
+    },
+    "heapUtilizationRatio" : 0.17577400555213293,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "floatPrices",
+    "instruments" : 100000,
+    "milliseconds" : 2.953584328853678,
+    "scoreErrorMs" : 0.3927466643016136,
+    "instrumentsPerSecond" : 3.385716772096066E7,
+    "speedup" : 2.599966065894647,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 400032,
+    "metrics" : {
+      "gc.alloc.rate" : 2067.0097074364826,
+      "gc.alloc.rate.norm" : 6400083.987664918,
+      "gc.count" : 25.0,
+      "gc.time" : 40.0,
+      "runtime.cpu.utilization" : 0.06671102970170917,
+      "runtime.heap.used" : 8.5996848E7,
+      "runtime.process.virtual" : 3.97522944E8
+    },
+    "heapUtilizationRatio" : 0.16018161177635193,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "objectIngestion",
+    "instruments" : 1000,
+    "milliseconds" : 0.01176598091415261,
+    "scoreErrorMs" : 7.86760066299957E-4,
+    "instrumentsPerSecond" : 8.499078889352596E7,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 48000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 4533.878924180715,
+      "gc.alloc.rate.norm" : 56000.355522229926,
+      "gc.count" : 48.0,
+      "gc.time" : 33.0,
+      "runtime.cpu.utilization" : 0.06921391002069376,
+      "runtime.heap.used" : 9.2830284E7,
+      "runtime.process.virtual" : 4.178131626666667E8
+    },
+    "heapUtilizationRatio" : 0.17290987819433212,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "objectIngestion",
+    "instruments" : 10000,
+    "milliseconds" : 0.11666490753367746,
+    "scoreErrorMs" : 0.0024589059878789257,
+    "instrumentsPerSecond" : 8.571557815801051E7,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 480000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 4571.233511472887,
+      "gc.alloc.rate.norm" : 560003.5117150754,
+      "gc.count" : 47.0,
+      "gc.time" : 50.0,
+      "runtime.cpu.utilization" : 0.06543388767549786,
+      "runtime.heap.used" : 1.6936051333333334E8,
+      "runtime.process.virtual" : 4.22291456E8
+    },
+    "heapUtilizationRatio" : 0.3154585386315982,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "objectIngestion",
+    "instruments" : 100000,
+    "milliseconds" : 1.2461222330098023,
+    "scoreErrorMs" : 0.12238913528366091,
+    "instrumentsPerSecond" : 8.024894938152778E7,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 4800000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 4281.832034805647,
+      "gc.alloc.rate.norm" : 5600037.4920322085,
+      "gc.count" : 53.0,
+      "gc.time" : 100.0,
+      "runtime.cpu.utilization" : 0.07054696745234319,
+      "runtime.heap.used" : 1.1049661466666667E8,
+      "runtime.process.virtual" : 3.916731733333333E8
+    },
+    "heapUtilizationRatio" : 0.2058159833153089,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "offHeapIngestion",
+    "instruments" : 1000,
+    "milliseconds" : 0.008221404908791394,
+    "scoreErrorMs" : 0.001098120337721032,
+    "instrumentsPerSecond" : 1.2163371237568776E8,
+    "speedup" : 1.4311399383298704,
+    "offHeapBufferBytes" : 48000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 0.028644824139977588,
+      "gc.alloc.rate.norm" : 0.24680022927175083,
+      "gc.count" : 0.0,
+      "runtime.cpu.utilization" : 0.06372789719299075,
+      "runtime.heap.used" : 1.7452096E7,
+      "runtime.process.virtual" : 3.89629952E8
+    },
+    "heapUtilizationRatio" : 0.03250706195831299,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "offHeapIngestion",
+    "instruments" : 10000,
+    "milliseconds" : 0.08463051556336725,
+    "scoreErrorMs" : 0.017034913912846263,
+    "instrumentsPerSecond" : 1.1816068865269387E8,
+    "speedup" : 1.3785205815782182,
+    "offHeapBufferBytes" : 480000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 0.02846125288914751,
+      "gc.alloc.rate.norm" : 2.5221089999091713,
+      "gc.count" : 0.0,
+      "runtime.cpu.utilization" : 0.062053190116848705,
+      "runtime.heap.used" : 1.7976384E7,
+      "runtime.process.virtual" : 3.89619712E8
+    },
+    "heapUtilizationRatio" : 0.03348362445831299,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "offHeapIngestion",
+    "instruments" : 100000,
+    "milliseconds" : 0.8683599748613474,
+    "scoreErrorMs" : 0.2201103553519383,
+    "instrumentsPerSecond" : 1.1515961455497436E8,
+    "speedup" : 1.435029560417928,
+    "offHeapBufferBytes" : 4800000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 0.028481587364428813,
+      "gc.alloc.rate.norm" : 25.92949395285297,
+      "gc.count" : 0.0,
+      "runtime.cpu.utilization" : 0.06361556210948989,
+      "runtime.heap.used" : 2.3219264E7,
+      "runtime.process.virtual" : 3.919878826666667E8
+    },
+    "heapUtilizationRatio" : 0.04324924945831299,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "scalarEndToEnd",
+    "instruments" : 1000,
+    "milliseconds" : 0.1745869583411134,
+    "scoreErrorMs" : 0.008642966013043887,
+    "instrumentsPerSecond" : 5727804.6968787275,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 48000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 786.9305247014009,
+      "gc.alloc.rate.norm" : 144276.68487679496,
+      "gc.count" : 10.0,
+      "gc.time" : 18.0,
+      "runtime.cpu.utilization" : 0.06261020810871545,
+      "runtime.heap.used" : 7.3379824E7,
+      "runtime.process.virtual" : 3.911959893333333E8
+    },
+    "heapUtilizationRatio" : 0.13668057322502136,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "scalarEndToEnd",
+    "instruments" : 10000,
+    "milliseconds" : 1.7404251588268889,
+    "scoreErrorMs" : 0.1823912191650396,
+    "instrumentsPerSecond" : 5745722.5030810125,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 480000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 788.8632015992636,
+      "gc.alloc.rate.norm" : 1440332.2603470227,
+      "gc.count" : 10.0,
+      "gc.time" : 20.0,
+      "runtime.cpu.utilization" : 0.06092156676181743,
+      "runtime.heap.used" : 7.373030266666667E7,
+      "runtime.process.virtual" : 3.905501866666667E8
+    },
+    "heapUtilizationRatio" : 0.13733339061339697,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "scalarEndToEnd",
+    "instruments" : 100000,
+    "milliseconds" : 17.75353622004357,
+    "scoreErrorMs" : 2.075948488617831,
+    "instrumentsPerSecond" : 5632680.65362105,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 4800000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 773.1766527607925,
+      "gc.alloc.rate.norm" : 1.4400799002178647E7,
+      "gc.count" : 9.0,
+      "gc.time" : 18.0,
+      "runtime.cpu.utilization" : 0.06339951332134303,
+      "runtime.heap.used" : 1.0238420933333333E8,
+      "runtime.process.virtual" : 3.94115072E8
+    },
+    "heapUtilizationRatio" : 0.1907054508725802,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "scalarGreeks",
+    "instruments" : 1000,
+    "milliseconds" : 0.14271093324579073,
+    "scoreErrorMs" : 0.0038328845129650436,
+    "instrumentsPerSecond" : 7007171.610865315,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 961.0290552718607,
+      "gc.alloc.rate.norm" : 144004.06567949522,
+      "gc.count" : 12.0,
+      "gc.time" : 22.0,
+      "runtime.cpu.utilization" : 0.06269271362470837,
+      "runtime.heap.used" : 8.962641866666667E7,
+      "runtime.process.virtual" : 3.889165653333333E8
+    },
+    "heapUtilizationRatio" : 0.16694221397240958,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "scalarGreeks",
+    "instruments" : 10000,
+    "milliseconds" : 1.4792153538654595,
+    "scoreErrorMs" : 0.09241817327029431,
+    "instrumentsPerSecond" : 6760340.861706293,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 927.4856844151362,
+      "gc.alloc.rate.norm" : 1440042.007479095,
+      "gc.count" : 12.0,
+      "gc.time" : 23.0,
+      "runtime.cpu.utilization" : 0.06357392634717667,
+      "runtime.heap.used" : 8.397182533333333E7,
+      "runtime.process.virtual" : 3.892053333333333E8
+    },
+    "heapUtilizationRatio" : 0.15640971312920252,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "scalarGreeks",
+    "instruments" : 100000,
+    "milliseconds" : 14.883552222222221,
+    "scoreErrorMs" : 1.1435081597066123,
+    "instrumentsPerSecond" : 6718826.15836109,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 922.0715590451749,
+      "gc.alloc.rate.norm" : 1.440041325079365E7,
+      "gc.count" : 12.0,
+      "gc.time" : 23.0,
+      "runtime.cpu.utilization" : 0.06351055702408635,
+      "runtime.heap.used" : 1.06574728E8,
+      "runtime.process.virtual" : 3.89421056E8
+    },
+    "heapUtilizationRatio" : 0.19851090013980865,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "scalarPipeline",
+    "instruments" : 1000,
+    "milliseconds" : 0.1494588548164927,
+    "scoreErrorMs" : 0.0118428559180898,
+    "instrumentsPerSecond" : 6690804.644715172,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 48000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 918.3875435951004,
+      "gc.alloc.rate.norm" : 144060.52860880486,
+      "gc.count" : 11.0,
+      "gc.time" : 20.0,
+      "runtime.cpu.utilization" : 0.06535707570686285,
+      "runtime.heap.used" : 5.3920234666666664E7,
+      "runtime.process.virtual" : 3.896183466666667E8
+    },
+    "heapUtilizationRatio" : 0.10043426354726155,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "scalarPipeline",
+    "instruments" : 10000,
+    "milliseconds" : 1.5216175027880832,
+    "scoreErrorMs" : 0.14695562638672913,
+    "instrumentsPerSecond" : 6571953.846270069,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 480000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 902.0424608618554,
+      "gc.alloc.rate.norm" : 1440101.7611558542,
+      "gc.count" : 11.0,
+      "gc.time" : 21.0,
+      "runtime.cpu.utilization" : 0.06407902546450552,
+      "runtime.heap.used" : 8.34461E7,
+      "runtime.process.virtual" : 3.906710186666667E8
+    },
+    "heapUtilizationRatio" : 0.15543047338724136,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "scalarPipeline",
+    "instruments" : 100000,
+    "milliseconds" : 15.63471918546366,
+    "scoreErrorMs" : 1.7836968042455974,
+    "instrumentsPerSecond" : 6396021.49637422,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 4800000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 877.9061457785361,
+      "gc.alloc.rate.norm" : 1.4400513415037593E7,
+      "gc.count" : 11.0,
+      "gc.time" : 21.0,
+      "runtime.cpu.utilization" : 0.06882558075555177,
+      "runtime.heap.used" : 9.5636328E7,
+      "runtime.process.virtual" : 3.941792426666667E8
+    },
+    "heapUtilizationRatio" : 0.17813654243946075,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "scalarPrices",
+    "instruments" : 1000,
+    "milliseconds" : 0.07725130225927386,
+    "scoreErrorMs" : 0.0022613896737820583,
+    "instrumentsPerSecond" : 1.2944765599468611E7,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 690.493438627131,
+      "gc.alloc.rate.norm" : 56002.19241265103,
+      "gc.count" : 9.0,
+      "gc.time" : 16.0,
+      "runtime.cpu.utilization" : 0.06427094684475161,
+      "runtime.heap.used" : 6.946767066666667E7,
+      "runtime.process.virtual" : 3.895241386666667E8
+    },
+    "heapUtilizationRatio" : 0.12939361979564032,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "scalarPrices",
+    "instruments" : 10000,
+    "milliseconds" : 0.7736643993444822,
+    "scoreErrorMs" : 0.04378602754344053,
+    "instrumentsPerSecond" : 1.2925501042148115E7,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 689.6008817720785,
+      "gc.alloc.rate.norm" : 560021.9810522286,
+      "gc.count" : 9.0,
+      "gc.time" : 16.0,
+      "runtime.cpu.utilization" : 0.06322029937436033,
+      "runtime.heap.used" : 6.5123798666666664E7,
+      "runtime.process.virtual" : 3.892933973333333E8
+    },
+    "heapUtilizationRatio" : 0.12130252768596013,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "scalarPrices",
+    "instruments" : 100000,
+    "milliseconds" : 7.679219027777777,
+    "scoreErrorMs" : 0.1300816756522591,
+    "instrumentsPerSecond" : 1.302215754470258E7,
+    "speedup" : 1.0,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 694.522582137769,
+      "gc.alloc.rate.norm" : 5600215.118803419,
+      "gc.count" : 10.0,
+      "gc.time" : 18.0,
+      "runtime.cpu.utilization" : 0.0638132616521816,
+      "runtime.heap.used" : 8.078855466666667E7,
+      "runtime.process.virtual" : 3.893521066666667E8
+    },
+    "heapUtilizationRatio" : 0.15048040946324667,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "vectorEndToEnd",
+    "instruments" : 1000,
+    "milliseconds" : 0.0647262830942782,
+    "scoreErrorMs" : 0.0046316016559337855,
+    "instrumentsPerSecond" : 1.544967441654934E7,
+    "speedup" : 2.697311663745865,
+    "offHeapBufferBytes" : 48000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 1887.1046342651234,
+      "gc.alloc.rate.norm" : 128212.3544386073,
+      "gc.count" : 23.0,
+      "gc.time" : 42.0,
+      "runtime.cpu.utilization" : 0.06751525980232638,
+      "runtime.heap.used" : 1.1728504933333333E8,
+      "runtime.process.virtual" : 4.04701184E8
+    },
+    "heapUtilizationRatio" : 0.21846042821804681,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "vectorEndToEnd",
+    "instruments" : 10000,
+    "milliseconds" : 0.6046860280096938,
+    "scoreErrorMs" : 0.07810966168787496,
+    "instrumentsPerSecond" : 1.6537507957501026E7,
+    "speedup" : 2.878229491353466,
+    "offHeapBufferBytes" : 480000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 2019.1084767828836,
+      "gc.alloc.rate.norm" : 1280242.1757035907,
+      "gc.count" : 25.0,
+      "gc.time" : 46.0,
+      "runtime.cpu.utilization" : 0.07777385591741941,
+      "runtime.heap.used" : 5.3675352E7,
+      "runtime.process.virtual" : 4.065102506666667E8
+    },
+    "heapUtilizationRatio" : 0.09997813403606415,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "vectorEndToEnd",
+    "instruments" : 100000,
+    "milliseconds" : 6.721871489478503,
+    "scoreErrorMs" : 0.5075011625372332,
+    "instrumentsPerSecond" : 1.487680925714309E7,
+    "speedup" : 2.641159719853693,
+    "offHeapBufferBytes" : 4800000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 1813.449421122082,
+      "gc.alloc.rate.norm" : 1.2800425021442922E7,
+      "gc.count" : 23.0,
+      "gc.time" : 44.0,
+      "runtime.cpu.utilization" : 0.06512033658269357,
+      "runtime.heap.used" : 7.8188596E7,
+      "runtime.process.virtual" : 4.09868288E8
+    },
+    "heapUtilizationRatio" : 0.145637609064579,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "vectorGreeks",
+    "instruments" : 1000,
+    "milliseconds" : 0.023365295491308394,
+    "scoreErrorMs" : 0.00240525056134807,
+    "instrumentsPerSecond" : 4.279851715857768E7,
+    "speedup" : 6.107816325236608,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 3917.294509722338,
+      "gc.alloc.rate.norm" : 96000.66572246588,
+      "gc.count" : 47.0,
+      "gc.time" : 43.0,
+      "runtime.cpu.utilization" : 0.06324532332096051,
+      "runtime.heap.used" : 9.6254056E7,
+      "runtime.process.virtual" : 3.989879466666667E8
+    },
+    "heapUtilizationRatio" : 0.1792871505022049,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "vectorGreeks",
+    "instruments" : 10000,
+    "milliseconds" : 0.22989158626794362,
+    "scoreErrorMs" : 0.02172745026055593,
+    "instrumentsPerSecond" : 4.349876462353339E7,
+    "speedup" : 6.434404050531027,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 3980.859395266922,
+      "gc.alloc.rate.norm" : 960006.5637586667,
+      "gc.count" : 47.0,
+      "gc.time" : 42.0,
+      "runtime.cpu.utilization" : 0.06480236600218116,
+      "runtime.heap.used" : 9.910714666666667E7,
+      "runtime.process.virtual" : 4.00095232E8
+    },
+    "heapUtilizationRatio" : 0.1846014459927877,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "vectorGreeks",
+    "instruments" : 100000,
+    "milliseconds" : 2.7822206473130904,
+    "scoreErrorMs" : 0.2654326185443169,
+    "instrumentsPerSecond" : 3.594251235845521E7,
+    "speedup" : 5.349522596849357,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 3289.0123766707566,
+      "gc.alloc.rate.norm" : 9600079.294772776,
+      "gc.count" : 40.0,
+      "gc.time" : 45.0,
+      "runtime.cpu.utilization" : 0.06192394163670245,
+      "runtime.heap.used" : 9.383355333333333E7,
+      "runtime.process.virtual" : 3.99691776E8
+    },
+    "heapUtilizationRatio" : 0.17477861295143762,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "vectorPipeline",
+    "instruments" : 1000,
+    "milliseconds" : 0.03224430527586974,
+    "scoreErrorMs" : 0.00468750667543385,
+    "instrumentsPerSecond" : 3.1013228272229433E7,
+    "speedup" : 4.635201581729886,
+    "offHeapBufferBytes" : 48000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 3788.2941381785913,
+      "gc.alloc.rate.norm" : 128000.97198283016,
+      "gc.count" : 44.0,
+      "gc.time" : 43.0,
+      "runtime.cpu.utilization" : 0.06547445210220715,
+      "runtime.heap.used" : 1.2283266266666667E8,
+      "runtime.process.virtual" : 4.056576E8
+    },
+    "heapUtilizationRatio" : 0.22879366328318915,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "vectorPipeline",
+    "instruments" : 10000,
+    "milliseconds" : 0.3311809720136569,
+    "scoreErrorMs" : 0.03787744062087292,
+    "instrumentsPerSecond" : 3.019497146589578E7,
+    "speedup" : 4.5945197078693765,
+    "offHeapBufferBytes" : 480000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 3685.406070145518,
+      "gc.alloc.rate.norm" : 1280010.0092980778,
+      "gc.count" : 45.0,
+      "gc.time" : 48.0,
+      "runtime.cpu.utilization" : 0.0626621061509513,
+      "runtime.heap.used" : 9.954878533333333E7,
+      "runtime.process.virtual" : 4.06269952E8
+    },
+    "heapUtilizationRatio" : 0.18542406211296716,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "vectorPipeline",
+    "instruments" : 100000,
+    "milliseconds" : 4.133478328737227,
+    "scoreErrorMs" : 0.5185271699780197,
+    "instrumentsPerSecond" : 2.4192699718483802E7,
+    "speedup" : 3.7824606643673993,
+    "offHeapBufferBytes" : 4800000,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 2952.714636453388,
+      "gc.alloc.rate.norm" : 1.2800123606400268E7,
+      "gc.count" : 35.0,
+      "gc.time" : 44.0,
+      "runtime.cpu.utilization" : 0.06472914626499456,
+      "runtime.heap.used" : 7.272273733333333E7,
+      "runtime.process.virtual" : 4.094846293333333E8
+    },
+    "heapUtilizationRatio" : 0.13545665393273035,
+    "offHeapUtilizationRatio" : 1.0
+  }, {
+    "benchmark" : "vectorPrices",
+    "instruments" : 1000,
+    "milliseconds" : 0.023834858135275933,
+    "scoreErrorMs" : 0.002355988716663614,
+    "instrumentsPerSecond" : 4.195535775058739E7,
+    "speedup" : 3.2411060229865947,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 3839.4218877471926,
+      "gc.alloc.rate.norm" : 96000.67949140364,
+      "gc.count" : 46.0,
+      "gc.time" : 44.0,
+      "runtime.cpu.utilization" : 0.06319432713294611,
+      "runtime.heap.used" : 5.8632628E7,
+      "runtime.process.virtual" : 3.98542848E8
+    },
+    "heapUtilizationRatio" : 0.10921178013086319,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "vectorPrices",
+    "instruments" : 10000,
+    "milliseconds" : 0.23682566088638057,
+    "scoreErrorMs" : 0.020467011494135892,
+    "instrumentsPerSecond" : 4.222515399122056E7,
+    "speedup" : 3.266809839984592,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 3862.798533204075,
+      "gc.alloc.rate.norm" : 960006.7443907884,
+      "gc.count" : 47.0,
+      "gc.time" : 43.0,
+      "runtime.cpu.utilization" : 0.06803857633620491,
+      "runtime.heap.used" : 7.957204133333333E7,
+      "runtime.process.virtual" : 3.989046613333333E8
+    },
+    "heapUtilizationRatio" : 0.14821447680393854,
+    "offHeapUtilizationRatio" : 0.0
+  }, {
+    "benchmark" : "vectorPrices",
+    "instruments" : 100000,
+    "milliseconds" : 2.3106120626116966,
+    "scoreErrorMs" : 0.16216126546065163,
+    "instrumentsPerSecond" : 4.32785761046229E7,
+    "speedup" : 3.323456651177488,
+    "offHeapBufferBytes" : 0,
+    "floatWorkspaceBytes" : 0,
+    "metrics" : {
+      "gc.alloc.rate" : 3958.8773428332847,
+      "gc.alloc.rate.norm" : 9600065.6685991,
+      "gc.count" : 48.0,
+      "gc.time" : 44.0,
+      "runtime.cpu.utilization" : 0.06604671458913237,
+      "runtime.heap.used" : 5.4507282666666664E7,
+      "runtime.process.virtual" : 3.986254506666667E8
+    },
+    "heapUtilizationRatio" : 0.10152772565682729,
+    "offHeapUtilizationRatio" : 0.0
+  } ],
+  "latency" : [ {
+    "benchmark" : "floatEndToEnd",
+    "meanMs" : 0.0747507674939819,
+    "p95Ms" : 0.088576,
+    "instruments" : 1000,
+    "p99Ms" : 0.105984
+  }, {
+    "benchmark" : "floatEndToEnd",
+    "meanMs" : 0.7006471745539179,
+    "p95Ms" : 0.7889919999999999,
+    "instruments" : 10000,
+    "p99Ms" : 0.8953855999999977
+  }, {
+    "benchmark" : "floatEndToEnd",
+    "meanMs" : 7.366311935999998,
+    "p95Ms" : 9.5813632,
+    "instruments" : 100000,
+    "p99Ms" : 10.99235328
+  }, {
+    "benchmark" : "floatPipeline",
+    "meanMs" : 0.044722409507110816,
+    "p95Ms" : 0.050047999999999995,
+    "instruments" : 1000,
+    "p99Ms" : 0.06109823999999999
+  }, {
+    "benchmark" : "floatPipeline",
+    "meanMs" : 0.4308597363896848,
+    "p95Ms" : 0.47603199999999996,
+    "instruments" : 10000,
+    "p99Ms" : 0.5635072000000011
+  }, {
+    "benchmark" : "floatPipeline",
+    "meanMs" : 4.642920489795919,
+    "p95Ms" : 5.681971200000001,
+    "instruments" : 100000,
+    "p99Ms" : 7.36354304
+  }, {
+    "benchmark" : "objectIngestion",
+    "meanMs" : 0.012385625777635995,
+    "p95Ms" : 0.014799999999999999,
+    "instruments" : 1000,
+    "p99Ms" : 0.018879999999999997
+  }, {
+    "benchmark" : "objectIngestion",
+    "meanMs" : 0.1178254170051094,
+    "p95Ms" : 0.142848,
+    "instruments" : 10000,
+    "p99Ms" : 0.15300095999999996
+  }, {
+    "benchmark" : "objectIngestion",
+    "meanMs" : 1.2423556753782667,
+    "p95Ms" : 1.558528,
+    "instruments" : 100000,
+    "p99Ms" : 3.3929625600000013
+  }, {
+    "benchmark" : "offHeapIngestion",
+    "meanMs" : 0.008378735310411048,
+    "p95Ms" : 0.009296,
+    "instruments" : 1000,
+    "p99Ms" : 0.011791999999999999
+  }, {
+    "benchmark" : "offHeapIngestion",
+    "meanMs" : 0.08263323020393162,
+    "p95Ms" : 0.091264,
+    "instruments" : 10000,
+    "p99Ms" : 0.112896
+  }, {
+    "benchmark" : "offHeapIngestion",
+    "meanMs" : 0.8669879769673704,
+    "p95Ms" : 0.9665024,
+    "instruments" : 100000,
+    "p99Ms" : 1.0242867199999997
+  }, {
+    "benchmark" : "scalarEndToEnd",
+    "meanMs" : 0.17732706771653536,
+    "p95Ms" : 0.195072,
+    "instruments" : 1000,
+    "p99Ms" : 0.2319846399999999
+  }, {
+    "benchmark" : "scalarEndToEnd",
+    "meanMs" : 1.7247904914285712,
+    "p95Ms" : 1.8589695999999998,
+    "instruments" : 10000,
+    "p99Ms" : 3.2951500800000115
+  }, {
+    "benchmark" : "scalarEndToEnd",
+    "meanMs" : 17.951402666666667,
+    "p95Ms" : 20.493107199999997,
+    "instruments" : 100000,
+    "p99Ms" : 20.938751999999997
+  }, {
+    "benchmark" : "scalarPipeline",
+    "meanMs" : 0.1455558624253189,
+    "p95Ms" : 0.155392,
+    "instruments" : 1000,
+    "p99Ms" : 0.19559936000000008
+  }, {
+    "benchmark" : "scalarPipeline",
+    "meanMs" : 1.5206417210084027,
+    "p95Ms" : 1.7149952000000002,
+    "instruments" : 10000,
+    "p99Ms" : 2.1323775999999546
+  }, {
+    "benchmark" : "scalarPipeline",
+    "meanMs" : 15.437004800000002,
+    "p95Ms" : 17.9798016,
+    "instruments" : 100000,
+    "p99Ms" : 20.578304
+  }, {
+    "benchmark" : "vectorEndToEnd",
+    "meanMs" : 0.07429027854371342,
+    "p95Ms" : 0.09326079999999981,
+    "instruments" : 1000,
+    "p99Ms" : 0.12412416000000014
+  }, {
+    "benchmark" : "vectorEndToEnd",
+    "meanMs" : 0.7080903736263737,
+    "p95Ms" : 1.041408,
+    "instruments" : 10000,
+    "p99Ms" : 2.906112
+  }, {
+    "benchmark" : "vectorEndToEnd",
+    "meanMs" : 7.262306303999999,
+    "p95Ms" : 10.235084800000001,
+    "instruments" : 100000,
+    "p99Ms" : 12.929597439999997
+  }, {
+    "benchmark" : "vectorPipeline",
+    "meanMs" : 0.034652414538900576,
+    "p95Ms" : 0.04736,
+    "instruments" : 1000,
+    "p99Ms" : 0.06999423999999999
+  }, {
+    "benchmark" : "vectorPipeline",
+    "meanMs" : 0.3242235405599425,
+    "p95Ms" : 0.40703999999999996,
+    "instruments" : 10000,
+    "p99Ms" : 0.5636403200000012
+  }, {
+    "benchmark" : "vectorPipeline",
+    "meanMs" : 4.445103686274509,
+    "p95Ms" : 5.163008,
+    "instruments" : 100000,
+    "p99Ms" : 7.788543999999994
+  } ]
+}

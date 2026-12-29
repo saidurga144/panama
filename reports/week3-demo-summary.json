@@ -1,0 +1,15 @@
+{
+  "ticks" : 100000,
+  "batches" : 25,
+  "instruments" : 12,
+  "seed" : 42,
+  "mode" : "FLOAT_VECTOR",
+  "elapsedMs" : 257.2919,
+  "ticksPerSecond" : 388663.6151390697,
+  "meanPipelineBatchMs" : 6.240064,
+  "p95PipelineBatchMs" : 11.3444,
+  "p99PipelineBatchMs" : 87.2735,
+  "offHeapBufferBytes" : 196608,
+  "callPriceChecksum" : 2.004896806277466E7,
+  "maxAbsoluteErrorVsScalar" : 4.52066902916215E-5
+}
