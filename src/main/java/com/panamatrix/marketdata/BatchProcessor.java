@@ -121,7 +121,10 @@ public final class BatchProcessor implements AutoCloseable {
     public int workerCount() { return workers.size(); }
     public int queueCapacity() { return capacity; }
     public int workspaceCapacity() { return workspaceTicks; }
-    public long workspaceBytes() { return Math.multiplyExact(Math.multiplyExact((long) workers.size(), workspaceTicks), 48L); }
+    public long workspaceBytes() {
+        return Math.multiplyExact(Math.multiplyExact((long) workers.size(), workspaceTicks),
+                com.panamatrix.memory.OffHeapMarketBuffer.RECORD_BYTES);
+    }
     public QueueMetrics metrics() {
         return new QueueMetrics(workers.size(), capacity, queue.size(), active.get(), completed.sum(), failed.sum(),
                 delayed.sum(), rejected.sum(), waiting.sum(), processing.sum(), maxProcessing.get(), depthSum.sum(), samples.sum());

@@ -19,6 +19,9 @@ public final class OffHeapMarketBuffer implements AutoCloseable {
         arena = Arena.ofConfined();
         try {
             memory = arena.allocate(bytes, 8);
+        } catch (OutOfMemoryError e) {
+            arena.close();
+            throw new IllegalStateException("Unable to allocate " + bytes + " off-heap bytes", e);
         } catch (RuntimeException | Error e) {
             arena.close();
             throw e;

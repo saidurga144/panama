@@ -50,6 +50,9 @@ class BatchProcessorTest {
                 w.append(0, 10, 1, 0, 9, 11);
                 ready.countDown();
                 if (!ready.await(5, TimeUnit.SECONDS)) throw new IllegalStateException("Workers did not start");
+                var reader = w.reader();
+                assertTrue(reader.next());
+                assertEquals(10, reader.price());
                 return w;
             };
             var a = pool.submit(task, 1000);
@@ -60,5 +63,30 @@ class BatchProcessorTest {
         }
         assertFalse(first.isAlive());
         assertFalse(second.isAlive());
+    }
+
+    @Test void appliesBackpressureAndDrainsOnClose() throws Exception {
+        var started = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var submitting = new CountDownLatch(1);
+        var pool = new BatchProcessor(1, 1, 0);
+        try {
+            var first = pool.submit(w -> { started.countDown(); release.await(5, TimeUnit.SECONDS); return 1; }, 1000);
+            assertTrue(started.await(5, TimeUnit.SECONDS));
+            var second = pool.submit(w -> 2, 1000);
+            var third = CompletableFuture.supplyAsync(() -> {
+                submitting.countDown();
+                try { return pool.submit(w -> 3, 5000); }
+                catch (InterruptedException e) { throw new CompletionException(e); }
+            });
+            assertTrue(submitting.await(5, TimeUnit.SECONDS));
+            assertThrows(TimeoutException.class, () -> third.get(50, TimeUnit.MILLISECONDS));
+            release.countDown();
+            assertEquals(3, third.get(5, TimeUnit.SECONDS).get(5, TimeUnit.SECONDS));
+            pool.close();
+            assertEquals(1, first.join());
+            assertEquals(2, second.join());
+            assertTrue(pool.metrics().delayedBatches() >= 1);
+        } finally { release.countDown(); pool.close(); }
     }
 }
