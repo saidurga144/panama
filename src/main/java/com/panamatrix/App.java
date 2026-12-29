@@ -4,6 +4,7 @@ import com.panamatrix.pricing.BlackScholesPricer;
 import com.panamatrix.pricing.OptionInputs;
 import com.panamatrix.pricing.OptionPricesAndGreeks;
 import com.panamatrix.server.PanamaServer;
+import com.panamatrix.cli.PanamaCli;
 
 import java.io.IOException;
 
@@ -16,6 +17,11 @@ public final class App {
         if (args.length > 0 && "--server".equals(args[0])) {
             String[] serverArgs = args.length > 1 ? new String[]{args[1]} : new String[0];
             PanamaServer.main(serverArgs);
+            return;
+        }
+        if (args.length > 0) {
+            int status = PanamaCli.run(args, System.out, System.err);
+            if (status != 0) System.exit(status);
             return;
         }
 

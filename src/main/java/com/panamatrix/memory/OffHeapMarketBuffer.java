@@ -3,11 +3,13 @@ package com.panamatrix.memory;
 import com.panamatrix.marketdata.MarketTick;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.util.concurrent.atomic.LongAdder;
 import static java.lang.foreign.ValueLayout.*;
 
 /** Fixed-width, aligned tick storage. Use and close on the creating thread. */
 public final class OffHeapMarketBuffer implements AutoCloseable {
     public static final long RECORD_BYTES = 48;
+    private static final LongAdder LIVE_BYTES = new LongAdder();
     private final Arena arena;
     private final MemorySegment memory;
     private final long capacity;
@@ -19,6 +21,7 @@ public final class OffHeapMarketBuffer implements AutoCloseable {
         arena = Arena.ofConfined();
         try {
             memory = arena.allocate(bytes, 8);
+            LIVE_BYTES.add(bytes);
         } catch (OutOfMemoryError e) {
             arena.close();
             throw new IllegalStateException("Unable to allocate " + bytes + " off-heap bytes", e);
@@ -53,5 +56,9 @@ public final class OffHeapMarketBuffer implements AutoCloseable {
     public long capacity() { return capacity; }
     public long byteSize() { return memory.byteSize(); }
     public boolean isAlive() { return memory.scope().isAlive(); }
-    @Override public void close() { arena.close(); }
+    public static long liveBytes() { return LIVE_BYTES.sum(); }
+    @Override public void close() {
+        arena.close();
+        LIVE_BYTES.add(-memory.byteSize());
+    }
 }

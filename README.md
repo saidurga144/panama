@@ -2,6 +2,19 @@
 
 PanamaMatrix is a Java 25 quantitative pricing engine for European options. It includes Black–Scholes prices and Greeks, scalar and SIMD Monte Carlo, native C integration, off-heap market ingestion, and bounded parallel processing.
 
+## Disruptor, ZGC and CLI
+
+The final market pipeline uses an LMAX Disruptor ring and a consumer-owned off-heap workspace. The CLI exposes pricing, Greeks, Monte Carlo, ingestion, benchmarks and JVM information.
+
+```powershell
+& .\native\build.ps1
+& .\scripts\run-cli.ps1 price --symbol AAPL --type CALL --spot 180 --strike 175 --format json
+& .\scripts\run-cli.ps1 ingest --ticks 100000 --mode disruptor
+& .\scripts\run-final.ps1
+```
+
+The final workflow runs regression tests and generates measured reports. See the [CLI guide](docs/CLI_USAGE.md), [Disruptor design](docs/DISRUPTOR_INTEGRATION.md), [JVM configuration](docs/JVM_CONFIGURATION.md), [performance report](docs/FINAL_PERFORMANCE_REPORT.md) and [project report](docs/FINAL_PROJECT_REPORT.md).
+
 The complete [Week 3 market-data and pricing application](docs/WEEK3_REPORT.md) supports seeded instrument universes, reusable off-heap batches, scalar pricing, and double or float SIMD. Run its acceptance tests, demo and benchmarks from PowerShell
 
 ```powershell

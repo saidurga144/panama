@@ -1,0 +1,307 @@
+{
+  "configurations": [
+    {
+      "configuration": "default",
+      "flags": [
+        "--add-modules=jdk.incubator.vector",
+        "--enable-native-access=ALL-UNNAMED",
+        "-Xms256m",
+        "-Xmx512m"
+      ],
+      "collectors": [
+        "G1 Young Generation",
+        "G1 Concurrent GC",
+        "G1 Old Generation"
+      ],
+      "pauseCount": 3,
+      "maxPauseMs": 2.751,
+      "p95PauseMs": 2.751,
+      "totalPauseMs": 5.944,
+      "rows": [
+        {
+          "iteration": 1,
+          "events": 100000,
+          "elapsedMs": 166.275,
+          "eventsPerSecond": 601413.3213050669,
+          "meanLatencyNs": 569910,
+          "p95UpperNs": 2097152,
+          "p99UpperNs": 4194304,
+          "heapBeforeBytes": 39996480,
+          "heapAfterBytes": 88443952,
+          "gcCount": 1,
+          "errors": 0
+        },
+        {
+          "iteration": 2,
+          "events": 100000,
+          "elapsedMs": 134.6941,
+          "eventsPerSecond": 742423.0163013822,
+          "meanLatencyNs": 285462,
+          "p95UpperNs": 1048576,
+          "p99UpperNs": 2097152,
+          "heapBeforeBytes": 88443952,
+          "heapAfterBytes": 62279440,
+          "gcCount": 1,
+          "errors": 0
+        },
+        {
+          "iteration": 3,
+          "events": 100000,
+          "elapsedMs": 50.3552,
+          "eventsPerSecond": 1985892.2216573462,
+          "meanLatencyNs": 56442,
+          "p95UpperNs": 262144,
+          "p99UpperNs": 262144,
+          "heapBeforeBytes": 62279440,
+          "heapAfterBytes": 83250960,
+          "gcCount": 0,
+          "errors": 0
+        },
+        {
+          "iteration": 4,
+          "events": 100000,
+          "elapsedMs": 30.9387,
+          "eventsPerSecond": 3232197.862224334,
+          "meanLatencyNs": 27251,
+          "p95UpperNs": 262144,
+          "p99UpperNs": 262144,
+          "heapBeforeBytes": 83250960,
+          "heapAfterBytes": 105271056,
+          "gcCount": 0,
+          "errors": 0
+        },
+        {
+          "iteration": 5,
+          "events": 100000,
+          "elapsedMs": 21.437,
+          "eventsPerSecond": 4664831.832812428,
+          "meanLatencyNs": 9049,
+          "p95UpperNs": 65536,
+          "p99UpperNs": 131072,
+          "heapBeforeBytes": 105271056,
+          "heapAfterBytes": 126242576,
+          "gcCount": 0,
+          "errors": 0
+        },
+        {
+          "iteration": 6,
+          "events": 100000,
+          "elapsedMs": 27.585,
+          "eventsPerSecond": 3625158.60068878,
+          "meanLatencyNs": 40365,
+          "p95UpperNs": 131072,
+          "p99UpperNs": 262144,
+          "heapBeforeBytes": 126242576,
+          "heapAfterBytes": 147214096,
+          "gcCount": 0,
+          "errors": 0
+        },
+        {
+          "iteration": 7,
+          "events": 100000,
+          "elapsedMs": 20.3475,
+          "eventsPerSecond": 4914608.67428431,
+          "meanLatencyNs": 17253,
+          "p95UpperNs": 65536,
+          "p99UpperNs": 131072,
+          "heapBeforeBytes": 147214096,
+          "heapAfterBytes": 10889528,
+          "gcCount": 1,
+          "errors": 0
+        },
+        {
+          "iteration": 8,
+          "events": 100000,
+          "elapsedMs": 21.7252,
+          "eventsPerSecond": 4602949.57008451,
+          "meanLatencyNs": 10016,
+          "p95UpperNs": 65536,
+          "p99UpperNs": 262144,
+          "heapBeforeBytes": 10889528,
+          "heapAfterBytes": 31861048,
+          "gcCount": 0,
+          "errors": 0
+        },
+        {
+          "iteration": 9,
+          "events": 100000,
+          "elapsedMs": 21.0691,
+          "eventsPerSecond": 4746287.216824639,
+          "meanLatencyNs": 6450,
+          "p95UpperNs": 65536,
+          "p99UpperNs": 131072,
+          "heapBeforeBytes": 31861048,
+          "heapAfterBytes": 52832568,
+          "gcCount": 0,
+          "errors": 0
+        },
+        {
+          "iteration": 10,
+          "events": 100000,
+          "elapsedMs": 36.9633,
+          "eventsPerSecond": 2705386.1532925903,
+          "meanLatencyNs": 26173,
+          "p95UpperNs": 131072,
+          "p99UpperNs": 262144,
+          "heapBeforeBytes": 52832568,
+          "heapAfterBytes": 73804088,
+          "gcCount": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "configuration": "zgc",
+      "flags": [
+        "--add-modules=jdk.incubator.vector",
+        "--enable-native-access=ALL-UNNAMED",
+        "-Xms256m",
+        "-Xmx512m",
+        "-XX:+UseZGC"
+      ],
+      "collectors": [
+        "ZGC Minor Cycles",
+        "ZGC Minor Pauses",
+        "ZGC Major Cycles",
+        "ZGC Major Pauses"
+      ],
+      "pauseCount": 15,
+      "maxPauseMs": 0.022,
+      "p95PauseMs": 0.022,
+      "totalPauseMs": 0.145,
+      "rows": [
+        {
+          "iteration": 1,
+          "events": 100000,
+          "elapsedMs": 143.2993,
+          "eventsPerSecond": 697840.1150598782,
+          "meanLatencyNs": 456432,
+          "p95UpperNs": 1048576,
+          "p99UpperNs": 2097152,
+          "heapBeforeBytes": 46137344,
+          "heapAfterBytes": 20971520,
+          "gcCount": 9,
+          "errors": 0
+        },
+        {
+          "iteration": 2,
+          "events": 100000,
+          "elapsedMs": 64.2481,
+          "eventsPerSecond": 1556466.2612590878,
+          "meanLatencyNs": 109148,
+          "p95UpperNs": 524288,
+          "p99UpperNs": 524288,
+          "heapBeforeBytes": 20971520,
+          "heapAfterBytes": 71303168,
+          "gcCount": 3,
+          "errors": 0
+        },
+        {
+          "iteration": 3,
+          "events": 100000,
+          "elapsedMs": 25.0534,
+          "eventsPerSecond": 3991474.211085122,
+          "meanLatencyNs": 20096,
+          "p95UpperNs": 131072,
+          "p99UpperNs": 262144,
+          "heapBeforeBytes": 71303168,
+          "heapAfterBytes": 94371840,
+          "gcCount": 0,
+          "errors": 0
+        },
+        {
+          "iteration": 4,
+          "events": 100000,
+          "elapsedMs": 66.6056,
+          "eventsPerSecond": 1501375.25973792,
+          "meanLatencyNs": 82172,
+          "p95UpperNs": 262144,
+          "p99UpperNs": 262144,
+          "heapBeforeBytes": 94371840,
+          "heapAfterBytes": 117440512,
+          "gcCount": 0,
+          "errors": 0
+        },
+        {
+          "iteration": 5,
+          "events": 100000,
+          "elapsedMs": 73.8779,
+          "eventsPerSecond": 1353584.766215607,
+          "meanLatencyNs": 140759,
+          "p95UpperNs": 524288,
+          "p99UpperNs": 524288,
+          "heapBeforeBytes": 117440512,
+          "heapAfterBytes": 140509184,
+          "gcCount": 0,
+          "errors": 0
+        },
+        {
+          "iteration": 6,
+          "events": 100000,
+          "elapsedMs": 39.4738,
+          "eventsPerSecond": 2533325.9022440203,
+          "meanLatencyNs": 55749,
+          "p95UpperNs": 262144,
+          "p99UpperNs": 262144,
+          "heapBeforeBytes": 140509184,
+          "heapAfterBytes": 165675008,
+          "gcCount": 1,
+          "errors": 0
+        },
+        {
+          "iteration": 7,
+          "events": 100000,
+          "elapsedMs": 37.1828,
+          "eventsPerSecond": 2689415.5362156695,
+          "meanLatencyNs": 35561,
+          "p95UpperNs": 131072,
+          "p99UpperNs": 262144,
+          "heapBeforeBytes": 165675008,
+          "heapAfterBytes": 41943040,
+          "gcCount": 4,
+          "errors": 0
+        },
+        {
+          "iteration": 8,
+          "events": 100000,
+          "elapsedMs": 33.9195,
+          "eventsPerSecond": 2948156.6650451804,
+          "meanLatencyNs": 20674,
+          "p95UpperNs": 131072,
+          "p99UpperNs": 262144,
+          "heapBeforeBytes": 41943040,
+          "heapAfterBytes": 65011712,
+          "gcCount": 0,
+          "errors": 0
+        },
+        {
+          "iteration": 9,
+          "events": 100000,
+          "elapsedMs": 19.46,
+          "eventsPerSecond": 5138746.14594039,
+          "meanLatencyNs": 8496,
+          "p95UpperNs": 65536,
+          "p99UpperNs": 131072,
+          "heapBeforeBytes": 65011712,
+          "heapAfterBytes": 88080384,
+          "gcCount": 0,
+          "errors": 0
+        },
+        {
+          "iteration": 10,
+          "events": 100000,
+          "elapsedMs": 19.519,
+          "eventsPerSecond": 5123213.27936882,
+          "meanLatencyNs": 6424,
+          "p95UpperNs": 16384,
+          "p99UpperNs": 32768,
+          "heapBeforeBytes": 88080384,
+          "heapAfterBytes": 111149056,
+          "gcCount": 0,
+          "errors": 0
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-29T18:34:32.5344949Z"
+}
