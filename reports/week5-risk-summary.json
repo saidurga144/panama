@@ -1,0 +1,301 @@
+{
+  "calculationTimestamp" : "2026-12-29T17:43:44.201304800Z",
+  "portfolioId" : "synthetic-demo",
+  "portfolio" : {
+    "calculationTimestamp" : "2026-12-29T17:43:44.201304800Z",
+    "portfolioId" : "synthetic-demo",
+    "valuation" : {
+      "portfolioId" : "synthetic-demo",
+      "positions" : [ {
+        "position" : {
+          "instrument" : {
+            "id" : "ACME",
+            "symbol" : "ACME",
+            "type" : "EQUITY",
+            "option" : null
+          },
+          "quantity" : 120.0,
+          "entryPrice" : 95.0,
+          "direction" : "LONG"
+        },
+        "marketPrice" : 100.0,
+        "marketValue" : 12000.0,
+        "unrealizedPnl" : 600.0,
+        "delta" : 120.0,
+        "vega" : 0.0,
+        "theta" : 0.0
+      }, {
+        "position" : {
+          "instrument" : {
+            "id" : "BETA",
+            "symbol" : "BETA",
+            "type" : "EQUITY",
+            "option" : null
+          },
+          "quantity" : 80.0,
+          "entryPrice" : 53.0,
+          "direction" : "SHORT"
+        },
+        "marketPrice" : 50.0,
+        "marketValue" : -4000.0,
+        "unrealizedPnl" : 240.0,
+        "delta" : -80.0,
+        "vega" : 0.0,
+        "theta" : 0.0
+      }, {
+        "position" : {
+          "instrument" : {
+            "id" : "ACME-C-100",
+            "symbol" : "ACME-C",
+            "type" : "OPTION",
+            "option" : {
+              "underlying" : "ACME",
+              "kind" : "CALL",
+              "strike" : 100.0,
+              "yearsToMaturity" : 0.5,
+              "rate" : 0.04,
+              "volatility" : 0.22,
+              "multiplier" : 100.0
+            }
+          },
+          "quantity" : 3.0,
+          "entryPrice" : 7.0,
+          "direction" : "SHORT"
+        },
+        "marketPrice" : 7.1790648695083945,
+        "marketValue" : -2153.7194608525183,
+        "unrealizedPnl" : -53.71946085251835,
+        "delta" : -174.52196688600864,
+        "vega" : -8284.578672805412,
+        "theta" : 2434.5463971271242
+      }, {
+        "position" : {
+          "instrument" : {
+            "id" : "BETA-P-50",
+            "symbol" : "BETA-P",
+            "type" : "OPTION",
+            "option" : {
+              "underlying" : "BETA",
+              "kind" : "PUT",
+              "strike" : 50.0,
+              "yearsToMaturity" : 0.75,
+              "rate" : 0.04,
+              "volatility" : 0.28,
+              "multiplier" : 100.0
+            }
+          },
+          "quantity" : 2.0,
+          "entryPrice" : 4.0,
+          "direction" : "LONG"
+        },
+        "marketPrice" : 4.051081402056159,
+        "marketValue" : 810.2162804112318,
+        "unrealizedPnl" : 10.216280411231793,
+        "delta" : -80.64863621336681,
+        "vega" : 3352.8222784586033,
+        "theta" : -432.1542350024232
+      } ],
+      "equityValue" : 8000.0,
+      "optionValue" : -1343.5031804412865,
+      "marketValue" : 6656.4968195587135,
+      "unrealizedPnl" : 796.4968195587135,
+      "delta" : -215.17060309937546,
+      "vega" : -4931.7563943468085,
+      "theta" : 2002.392162124701
+    },
+    "greekUnits" : {
+      "vega" : "currency per 1.00 absolute volatility change",
+      "theta" : "currency per year of calendar time",
+      "delta" : "signed underlying units, summed across symbols"
+    }
+  },
+  "monteCarloConfiguration" : {
+    "scenarios" : 20000,
+    "seed" : 42,
+    "annualDrift" : 0.03,
+    "annualVolatility" : 0.25,
+    "correlation" : 0.55,
+    "settings" : {
+      "horizonDays" : 1,
+      "confidence" : "P95",
+      "batchSize" : 512
+    }
+  },
+  "historicalSource" : "252 synthetic one-day correlated lognormal returns, seed 12345",
+  "assumptions" : [ "European options without dividends, repriced using Black-Scholes.", "Risk horizons use 252 trading days per year; option maturity decreases by the horizon.", "Historical returns are simple returns over the stated horizon.", "Monte Carlo uses correlated lognormal underlying prices with common annual volatility and drift.", "Correlation is the common Brownian factor correlation. Implied volatilities and rates remain fixed for VaR.", "VaR is the nearest-rank empirical loss quantile. Expected shortfall averages the worst tail mass with a fractional boundary observation.", "Loss equals baseline value minus scenario value. Gains can produce negative VaR. VaR is not a maximum loss.", "Stress shocks are instantaneous. Spot and volatility shifts are relative, and rate shifts are absolute percentage-point changes." ],
+  "historical" : {
+    "model" : "historical",
+    "baseValue" : 6656.4968195587135,
+    "horizonTradingDays" : 1,
+    "selectedStatistics" : {
+      "observations" : 252,
+      "confidence" : "P95",
+      "valueAtRisk" : 375.4998201635881,
+      "expectedShortfall" : 432.2688523468747,
+      "meanLoss" : 0.9898170372135895,
+      "worstLoss" : 601.3170581709583,
+      "tailObservations" : 12.6
+    },
+    "allConfidenceLevels" : [ {
+      "observations" : 252,
+      "confidence" : "P95",
+      "valueAtRisk" : 375.4998201635881,
+      "expectedShortfall" : 432.2688523468747,
+      "meanLoss" : 0.9898170372135895,
+      "worstLoss" : 601.3170581709583,
+      "tailObservations" : 12.6
+    }, {
+      "observations" : 252,
+      "confidence" : "P99",
+      "valueAtRisk" : 462.00695386409643,
+      "expectedShortfall" : 545.3570001431401,
+      "meanLoss" : 0.9898170372135895,
+      "worstLoss" : 601.3170581709583,
+      "tailObservations" : 2.52
+    } ]
+  },
+  "monteCarlo" : {
+    "model" : "monte-carlo-gbm",
+    "baseValue" : 6656.4968195587135,
+    "horizonTradingDays" : 1,
+    "selectedStatistics" : {
+      "observations" : 20000,
+      "confidence" : "P95",
+      "valueAtRisk" : 323.46197995206785,
+      "expectedShortfall" : 413.6776187243066,
+      "meanLoss" : 0.7158924706240632,
+      "worstLoss" : 1013.6558684319298,
+      "tailObservations" : 1000.0
+    },
+    "allConfidenceLevels" : [ {
+      "observations" : 20000,
+      "confidence" : "P95",
+      "valueAtRisk" : 323.46197995206785,
+      "expectedShortfall" : 413.6776187243066,
+      "meanLoss" : 0.7158924706240632,
+      "worstLoss" : 1013.6558684319298,
+      "tailObservations" : 1000.0
+    }, {
+      "observations" : 20000,
+      "confidence" : "P99",
+      "valueAtRisk" : 467.6825315644637,
+      "expectedShortfall" : 551.0915180113326,
+      "meanLoss" : 0.7158924706240632,
+      "worstLoss" : 1013.6558684319298,
+      "tailObservations" : 200.0
+    } ]
+  },
+  "stressTests" : [ {
+    "shock" : {
+      "name" : "Spot -5%",
+      "spotReturn" : -0.05,
+      "spotOverrides" : { },
+      "relativeVolatilityShift" : 0.0,
+      "rateShift" : 0.0
+    },
+    "result" : {
+      "scenario" : "Spot -5%",
+      "baselineValue" : 6656.4968195587135,
+      "stressedValue" : 7254.240079278015,
+      "pnl" : 597.7432597193019
+    }
+  }, {
+    "shock" : {
+      "name" : "Spot -10%",
+      "spotReturn" : -0.1,
+      "spotOverrides" : { },
+      "relativeVolatilityShift" : 0.0,
+      "rateShift" : 0.0
+    },
+    "result" : {
+      "scenario" : "Spot -10%",
+      "baselineValue" : 6656.4968195587135,
+      "stressedValue" : 7696.0628626762755,
+      "pnl" : 1039.566043117562
+    }
+  }, {
+    "shock" : {
+      "name" : "Spot -20%",
+      "spotReturn" : -0.2,
+      "spotOverrides" : { },
+      "relativeVolatilityShift" : 0.0,
+      "rateShift" : 0.0
+    },
+    "result" : {
+      "scenario" : "Spot -20%",
+      "baselineValue" : 6656.4968195587135,
+      "stressedValue" : 8176.321806689424,
+      "pnl" : 1519.8249871307107
+    }
+  }, {
+    "shock" : {
+      "name" : "Spot +5%",
+      "spotReturn" : 0.05,
+      "spotOverrides" : { },
+      "relativeVolatilityShift" : 0.0,
+      "rateShift" : 0.0
+    },
+    "result" : {
+      "scenario" : "Spot +5%",
+      "baselineValue" : 6656.4968195587135,
+      "stressedValue" : 5911.599026720586,
+      "pnl" : -744.8977928381273
+    }
+  }, {
+    "shock" : {
+      "name" : "Volatility +10% relative",
+      "spotReturn" : 0.0,
+      "spotOverrides" : { },
+      "relativeVolatilityShift" : 0.1,
+      "rateShift" : 0.0
+    },
+    "result" : {
+      "scenario" : "Volatility +10% relative",
+      "baselineValue" : 6656.4968195587135,
+      "stressedValue" : 6568.0291361138125,
+      "pnl" : -88.46768344490101
+    }
+  }, {
+    "shock" : {
+      "name" : "Volatility +20% relative",
+      "spotReturn" : 0.0,
+      "spotOverrides" : { },
+      "relativeVolatilityShift" : 0.2,
+      "rateShift" : 0.0
+    },
+    "result" : {
+      "scenario" : "Volatility +20% relative",
+      "baselineValue" : 6656.4968195587135,
+      "stressedValue" : 6479.410956039931,
+      "pnl" : -177.0858635187824
+    }
+  }, {
+    "shock" : {
+      "name" : "Rate +1 percentage point",
+      "spotReturn" : 0.0,
+      "spotOverrides" : { },
+      "relativeVolatilityShift" : 0.0,
+      "rateShift" : 0.01
+    },
+    "result" : {
+      "scenario" : "Rate +1 percentage point",
+      "baselineValue" : 6656.4968195587135,
+      "stressedValue" : 6543.520349649318,
+      "pnl" : -112.97646990939575
+    }
+  }, {
+    "shock" : {
+      "name" : "Combined shock",
+      "spotReturn" : -0.2,
+      "spotOverrides" : { },
+      "relativeVolatilityShift" : 0.2,
+      "rateShift" : 0.01
+    },
+    "result" : {
+      "scenario" : "Combined shock",
+      "baselineValue" : 6656.4968195587135,
+      "stressedValue" : 8069.32785566772,
+      "pnl" : 1412.8310361090062
+    }
+  } ]
+}

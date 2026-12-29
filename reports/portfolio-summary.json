@@ -1,0 +1,108 @@
+{
+  "calculationTimestamp" : "2026-12-29T17:43:44.201304800Z",
+  "portfolioId" : "synthetic-demo",
+  "valuation" : {
+    "portfolioId" : "synthetic-demo",
+    "positions" : [ {
+      "position" : {
+        "instrument" : {
+          "id" : "ACME",
+          "symbol" : "ACME",
+          "type" : "EQUITY",
+          "option" : null
+        },
+        "quantity" : 120.0,
+        "entryPrice" : 95.0,
+        "direction" : "LONG"
+      },
+      "marketPrice" : 100.0,
+      "marketValue" : 12000.0,
+      "unrealizedPnl" : 600.0,
+      "delta" : 120.0,
+      "vega" : 0.0,
+      "theta" : 0.0
+    }, {
+      "position" : {
+        "instrument" : {
+          "id" : "BETA",
+          "symbol" : "BETA",
+          "type" : "EQUITY",
+          "option" : null
+        },
+        "quantity" : 80.0,
+        "entryPrice" : 53.0,
+        "direction" : "SHORT"
+      },
+      "marketPrice" : 50.0,
+      "marketValue" : -4000.0,
+      "unrealizedPnl" : 240.0,
+      "delta" : -80.0,
+      "vega" : 0.0,
+      "theta" : 0.0
+    }, {
+      "position" : {
+        "instrument" : {
+          "id" : "ACME-C-100",
+          "symbol" : "ACME-C",
+          "type" : "OPTION",
+          "option" : {
+            "underlying" : "ACME",
+            "kind" : "CALL",
+            "strike" : 100.0,
+            "yearsToMaturity" : 0.5,
+            "rate" : 0.04,
+            "volatility" : 0.22,
+            "multiplier" : 100.0
+          }
+        },
+        "quantity" : 3.0,
+        "entryPrice" : 7.0,
+        "direction" : "SHORT"
+      },
+      "marketPrice" : 7.1790648695083945,
+      "marketValue" : -2153.7194608525183,
+      "unrealizedPnl" : -53.71946085251835,
+      "delta" : -174.52196688600864,
+      "vega" : -8284.578672805412,
+      "theta" : 2434.5463971271242
+    }, {
+      "position" : {
+        "instrument" : {
+          "id" : "BETA-P-50",
+          "symbol" : "BETA-P",
+          "type" : "OPTION",
+          "option" : {
+            "underlying" : "BETA",
+            "kind" : "PUT",
+            "strike" : 50.0,
+            "yearsToMaturity" : 0.75,
+            "rate" : 0.04,
+            "volatility" : 0.28,
+            "multiplier" : 100.0
+          }
+        },
+        "quantity" : 2.0,
+        "entryPrice" : 4.0,
+        "direction" : "LONG"
+      },
+      "marketPrice" : 4.051081402056159,
+      "marketValue" : 810.2162804112318,
+      "unrealizedPnl" : 10.216280411231793,
+      "delta" : -80.64863621336681,
+      "vega" : 3352.8222784586033,
+      "theta" : -432.1542350024232
+    } ],
+    "equityValue" : 8000.0,
+    "optionValue" : -1343.5031804412865,
+    "marketValue" : 6656.4968195587135,
+    "unrealizedPnl" : 796.4968195587135,
+    "delta" : -215.17060309937546,
+    "vega" : -4931.7563943468085,
+    "theta" : 2002.392162124701
+  },
+  "greekUnits" : {
+    "vega" : "currency per 1.00 absolute volatility change",
+    "theta" : "currency per year of calendar time",
+    "delta" : "signed underlying units, summed across symbols"
+  }
+}
