@@ -34,4 +34,14 @@ class MonteCarloRiskTest {
         assertThrows(IllegalArgumentException.class, () -> new MonteCarloRiskConfig(10, 0, 0, .2, 1.1, config.settings()));
         assertThrows(IllegalArgumentException.class, () -> new MonteCarloRiskConfig(1, 0, 0, .2, 0, config.settings()));
     }
+
+    @Test void perfectlyCorrelatedEqualAndOppositePositionsCancel() throws Exception {
+        var hedged = new Portfolio("hedged", List.of(
+                new PortfolioPosition(Instrument.equity("A"), 10, 100, PortfolioPosition.Direction.LONG),
+                new PortfolioPosition(Instrument.equity("B"), 10, 100, PortfolioPosition.Direction.SHORT)));
+        var marks = new MarketSnapshot(Map.of("A", 100.0, "B", 100.0));
+        var config = new MonteCarloRiskConfig(1000, 7, 0, .2, 1, new RiskSettings(1, Confidence.P99, 64));
+        var result = engine.monteCarlo(hedged, marks, config, PortfolioRiskEngine.PricingMode.VECTOR, null);
+        for (double loss : result.distribution().sortedLosses()) assertEquals(0, loss, 1e-12);
+    }
 }
