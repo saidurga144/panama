@@ -10,6 +10,8 @@ import org.openjdk.jmh.runner.options.OptionsBuilder;
 import org.openjdk.jmh.runner.options.TimeValue;
 import java.nio.file.*;
 import java.time.Instant;
+import java.lang.management.ManagementFactory;
+import com.sun.management.OperatingSystemMXBean;
 import java.util.*;
 import java.util.stream.IntStream;
 
@@ -83,6 +85,11 @@ public final class Week4BenchmarkRunner {
         summary.put("generatedAt", Instant.now().toString());
         summary.put("jdk", System.getProperty("java.version")); summary.put("os", System.getProperty("os.name"));
         summary.put("architecture", System.getProperty("os.arch")); summary.put("logicalProcessors", processors);
+        summary.put("osVersion", System.getProperty("os.version"));
+        summary.put("javaVm", System.getProperty("java.vm.name"));
+        summary.put("processorIdentifier", System.getenv().getOrDefault("PROCESSOR_IDENTIFIER", "unavailable"));
+        var os = (OperatingSystemMXBean) ManagementFactory.getOperatingSystemMXBean();
+        summary.put("physicalMemoryBytes", os.getTotalMemorySize());
         summary.put("vectorLanes", VectorBlackScholesEngine.laneCount());
         summary.put("configuration", Map.of("forks", quick ? 1 : 2, "warmupIterations", quick ? 1 : 2,
                 "measurementIterations", quick ? 2 : 3, "iterationMillis", quick ? 100 : 300,

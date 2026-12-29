@@ -1,0 +1,9 @@
+"Benchmark","Mode","Threads","Samples","Score","Score Error (99.9%)","Unit","Param: count"
+"com.panamatrix.benchmark.Week4NativeCallBenchmark.javaDiscount","avgt",1,6,13.440172,4.568209,"ns/op",
+"com.panamatrix.benchmark.Week4NativeCallBenchmark.javaPayoffs","avgt",1,6,29.393866,1.503481,"ns/op",1
+"com.panamatrix.benchmark.Week4NativeCallBenchmark.javaPayoffs","avgt",1,6,2914.176157,710.357327,"ns/op",256
+"com.panamatrix.benchmark.Week4NativeCallBenchmark.javaPayoffs","avgt",1,6,43911.427522,5138.473233,"ns/op",4096
+"com.panamatrix.benchmark.Week4NativeCallBenchmark.nativeDiscount","avgt",1,6,21.144558,0.918882,"ns/op",
+"com.panamatrix.benchmark.Week4NativeCallBenchmark.nativePayoffs","avgt",1,6,40.434802,4.845787,"ns/op",1
+"com.panamatrix.benchmark.Week4NativeCallBenchmark.nativePayoffs","avgt",1,6,4043.088988,309.879125,"ns/op",256
+"com.panamatrix.benchmark.Week4NativeCallBenchmark.nativePayoffs","avgt",1,6,65177.341273,4061.545103,"ns/op",4096
