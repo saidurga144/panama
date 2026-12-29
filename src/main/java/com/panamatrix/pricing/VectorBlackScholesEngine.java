@@ -15,34 +15,41 @@ public final class VectorBlackScholesEngine {
 
     public static void price(double[] spots, int length, double strike, double years,
                              double rate, double volatility, BatchPricingResult out) {
-        calculate(spots, length, strike, years, rate, volatility, out, true, true);
+        calculate(spots, 0, length, strike, years, rate, volatility, out, true, true);
+    }
+
+    /** Reads and writes the same disjoint index range, suitable for parallel batches. */
+    public static void priceRange(double[] spots, int offset, int length, double strike, double years,
+                                  double rate, double volatility, BatchPricingResult out) {
+        calculate(spots, offset, length, strike, years, rate, volatility, out, true, true);
     }
 
     public static void pricesOnly(double[] spots, int length, double strike, double years,
                                   double rate, double volatility, BatchPricingResult out) {
-        calculate(spots, length, strike, years, rate, volatility, out, true, false);
+        calculate(spots, 0, length, strike, years, rate, volatility, out, true, false);
     }
 
     public static void greeksOnly(double[] spots, int length, double strike, double years,
                                   double rate, double volatility, BatchPricingResult out) {
-        calculate(spots, length, strike, years, rate, volatility, out, false, true);
+        calculate(spots, 0, length, strike, years, rate, volatility, out, false, true);
     }
 
-    private static void calculate(double[] spots, int length, double strike, double years,
+    private static void calculate(double[] spots, int offset, int length, double strike, double years,
                                   double rate, double volatility, BatchPricingResult out,
                                   boolean prices, boolean greeks) {
-        if (spots == null || out == null || length < 0 || length > spots.length || length > out.capacity())
+        if (spots == null || out == null || offset < 0 || length < 0 || offset > spots.length
+                || offset > out.capacity() || length > spots.length - offset || length > out.capacity() - offset)
             throw new IllegalArgumentException("Invalid batch length or output capacity");
         // Validate common terms using the scalar engine, including numerical overflow checks.
         var terms = BlackScholesEngine.price(1, strike, years, rate, volatility);
-        for (int i = 0; i < length; i++)
+        for (int i = offset; i < offset + length; i++)
             if (!Double.isFinite(spots[i]) || spots[i] <= 0) throw new IllegalArgumentException("Invalid spot at " + i);
-        int bound = years == 0 || volatility == 0 ? 0 : SPECIES.loopBound(length);
+        int bound = offset + (years == 0 || volatility == 0 ? 0 : SPECIES.loopBound(length));
         double scale = volatility * Math.sqrt(years);
         double drift = (rate + 0.5 * volatility * volatility) * years;
         double logStrike = Math.log(strike), kd = strike * terms.discountFactor();
         double thetaRate = rate * kd;
-        int i = 0;
+        int i = offset;
         for (; i < bound; i += SPECIES.length()) {
             DoubleVector s = DoubleVector.fromArray(SPECIES, spots, i);
             DoubleVector d1 = s.lanewise(VectorOperators.LOG).sub(logStrike).add(drift).div(scale);
@@ -66,7 +73,7 @@ public final class VectorBlackScholesEngine {
                 common.add(minusN2.mul(thetaRate)).intoArray(out.putTheta, i);
             }
         }
-        for (; i < length; i++) {
+        for (; i < offset + length; i++) {
             var p = BlackScholesEngine.price(spots[i], strike, years, rate, volatility);
             if (prices) { out.callPrice[i] = p.callPrice(); out.putPrice[i] = p.putPrice(); }
             if (greeks) {

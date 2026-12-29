@@ -13,6 +13,16 @@ public final class BatchPricingResult {
 
     public int capacity() { return callPrice.length; }
 
+    public void copyRange(int from, int to, int length) {
+        System.arraycopy(callPrice, from, callPrice, to, length);
+        System.arraycopy(putPrice, from, putPrice, to, length);
+        System.arraycopy(callDelta, from, callDelta, to, length);
+        System.arraycopy(putDelta, from, putDelta, to, length);
+        System.arraycopy(vega, from, vega, to, length);
+        System.arraycopy(callTheta, from, callTheta, to, length);
+        System.arraycopy(putTheta, from, putTheta, to, length);
+    }
+
     public void set(int i, BlackScholesResult p, com.panamatrix.greeks.GreeksResult g) {
         callPrice[i] = p.callPrice(); putPrice[i] = p.putPrice();
         callDelta[i] = g.callDelta(); putDelta[i] = g.putDelta(); vega[i] = g.callVega();
